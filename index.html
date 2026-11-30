@@ -1,1 +1,1230 @@
-# STEM
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSort & CarbonTrace – Phân loại rác, Thời gian phân hủy & Giải pháp Hóa học xanh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f7f5;
+      color: #0f172a;
+    }
+
+    /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    /* Hiệu ứng xuất hiện mềm mại */
+    .fade-in { animation: fadeInUp 0.25s ease-out; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Chế độ in / lưu PDF gọn đẹp cho báo cáo học tập */
+    @media print {
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      #report-print-area {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Thông báo nổi (Toast) thay thế alert() -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-md rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-slate-700 flex items-center gap-3">
+    <span id="toast-badge" class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">✓</span>
+    <span id="toast-text" class="text-xs sm:text-sm font-medium leading-snug"></span>
+  </div>
+
+  <!-- Thanh tiêu đề đầu trang -->
+  <header class="bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 text-white shadow-lg sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-400/15 border border-emerald-300/40 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">EcoSort & CarbonTrace</h1>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+              Hóa học xanh • Năng lực số
+            </span>
+          </div>
+          <p class="text-xs text-teal-100/90 mt-0.5">Phân loại rác, Thời gian phân hủy & Giải pháp Hóa học xanh (KHTN / Hóa học – Thông tư 02/2025/TT-BGDĐT)</p>
+        </div>
+      </div>
+
+      <!-- Nút chuyển nhanh tới phần báo cáo -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="scrollToSection('investigation-report-section')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold shadow transition">
+          Xuất / In báo cáo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== KHỐI 1: TẢI ẢNH, PHÂN TÍCH ĐẶC TRƯNG & XÁC NHẬN PHÂN LOẠI ==================== -->
+    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 fade-in">
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+        <div>
+          <span class="inline-block text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg mb-1.5">
+            BƯỚC 1 • KHAI THÁC DỮ LIỆU HÌNH ẢNH & PHÂN LOẠI RÁC
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Tải ảnh chất thải & Xác nhận phân loại</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Tải ảnh chụp thực tế (JPG, PNG, WEBP) để phân tích sơ bộ đặc trưng màu sắc/độ sáng/kết cấu trên trình duyệt, hoặc chọn nhanh mẫu tình huống bên dưới và kiểm tra – xác nhận lại trước khi kết luận.
+          </p>
+        </div>
+
+        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition shrink-0">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+          <span>Tải ảnh chất thải (JPG/PNG/WEBP)</span>
+          <input type="file" id="waste-file-input" accept="image/jpeg,image/png,image/webp,image/*" class="hidden" onchange="handleImageUpload(event)" />
+        </label>
+      </div>
+
+      <!-- 5 Thẻ tình huống / chất thải mẫu nhanh -->
+      <div class="mb-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+          Chọn nhanh tình huống mẫu để trải nghiệm hoặc so sánh:
+        </div>
+        <div id="sample-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- Grid 2 cột: Ảnh xem trước + Tín hiệu phân tích Canvas | Form xác nhận & thông số -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cột trái: Ảnh + Phân tích đặc trưng màu/độ sáng/kết cấu -->
+        <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="img-source-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900">
+              Mẫu chuẩn hóa
+            </span>
+            <span id="img-dimensions" class="text-xs text-slate-500 font-medium">440 × 260 px</span>
+          </div>
+
+          <!-- Vùng hiển thị ảnh hoặc SVG minh họa -->
+          <div id="image-preview-box" class="w-full min-h-[250px] rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-2">
+            <!-- Nội dung cập nhật động -->
+          </div>
+
+          <!-- Canvas ẩn/hỗ trợ trích xuất đặc trưng pixel -->
+          <canvas id="analysis-canvas" class="hidden"></canvas>
+
+          <!-- Khung phân tích đặc trưng thị giác (tín hiệu hỗ trợ) -->
+          <div class="bg-white rounded-xl p-3.5 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Tín hiệu phân tích đặc trưng ảnh (Hỗ trợ ước lượng)</span>
+              <span id="dominant-swatch" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                <span id="swatch-dot" class="w-3.5 h-3.5 rounded-full border border-slate-400 inline-block"></span>
+                <span id="swatch-label">Tông màu</span>
+              </span>
+            </div>
+            <p id="canvas-signal-text" class="text-xs text-slate-600 leading-relaxed">
+              Đang phân tích đặc trưng hình ảnh...
+            </p>
+            <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-3 py-2 leading-relaxed">
+              <strong>Lưu ý liêm chính & độ tin cậy:</strong> Phân tích màu sắc, độ sáng và độ biến thiên kết cấu trên Canvas chỉ là <em>tín hiệu ước lượng hỗ trợ</em> (không thay thế kiểm định phòng thí nghiệm hay thị giác chuyên môn). Người dùng cần kiểm tra và xác nhận lại loại rác thực tế ở bảng bên cạnh.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cột phải: Xác nhận phân loại, loại phụ, khối lượng & cách xử lý -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <h3 class="text-base font-extrabold text-slate-900">Xác nhận phân loại & Thông số xử lý</h3>
+            <span id="category-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">
+              Nhóm chất thải
+            </span>
+          </div>
+
+          <!-- Nhóm chất thải chính -->
+          <div>
+            <label for="waste-group-select" class="block text-xs font-bold text-slate-700 mb-1">
+              1. Nhóm chất thải (Chuẩn phân loại thực hành)
+            </label>
+            <select id="waste-group-select" onchange="onGroupChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:outline-none">
+              <option value="organic">Chất thải hữu cơ dễ phân hủy</option>
+              <option value="recyclable">Chất thải có khả năng tái chế (nhựa PET/PP, giấy, kim loại)</option>
+              <option value="hard_plastic">Chất thải khó phân hủy / nhựa dùng một lần / túi nilon</option>
+              <option value="hazardous">Chất thải nguy hại / cần xử lý đặc biệt (pin, bao bì dính dầu mỡ/hóa chất)</option>
+            </select>
+          </div>
+
+          <!-- Loại chất thải cụ thể -->
+          <div>
+            <label for="waste-subtype-select" class="block text-xs font-bold text-slate-700 mb-1">
+              2. Loại chất thải cụ thể
+            </label>
+            <select id="waste-subtype-select" onchange="onSubtypeChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-600 focus:outline-none">
+              <!-- Render động theo nhóm -->
+            </select>
+          </div>
+
+          <!-- Khối lượng / Số lượng & Hình thức xử lý hiện tại -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="waste-mass-input" class="block text-xs font-bold text-slate-700 mb-1">
+                3. Khối lượng ước tính (kg)
+              </label>
+              <input type="number" id="waste-mass-input" min="0.05" max="1000" step="0.1" value="1.0" oninput="recalculateWasteAnalysis()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:outline-none" />
+              <p class="text-[11px] text-slate-500 mt-1">Ví dụ: 0.3 kg vỏ trái cây hoặc 2.0 kg rác hỗn hợp</p>
+            </div>
+
+            <div>
+              <label for="disposal-method-select" class="block text-xs font-bold text-slate-700 mb-1">
+                4. Cách xử lý / Thói quen hiện tại
+              </label>
+              <select id="disposal-method-select" onchange="recalculateWasteAnalysis()" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-600 focus:outline-none">
+                <option value="sorting_green">Phân loại đúng & Tái chế / Ủ hữu cơ / Xử lý chuẩn</option>
+                <option value="landfill">Đem chôn lấp / đổ rác sinh hoạt chưa phân loại</option>
+                <option value="open_burn">Đốt lộ thiên / đốt rác tại vườn hoặc bãi trống</option>
+              </select>
+              <p class="text-[11px] text-slate-500 mt-1">So sánh tác động môi trường & phát thải CO₂e</p>
+            </div>
+          </div>
+
+          <!-- Điều kiện môi trường tác động tốc độ phân hủy -->
+          <div>
+            <label for="env-condition-select" class="block text-xs font-bold text-slate-700 mb-1">
+              5. Điều kiện môi trường tự nhiên / bãi chôn lấp
+            </label>
+            <select id="env-condition-select" onchange="recalculateWasteAnalysis()" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-600 focus:outline-none">
+              <option value="normal">Điều kiện tự nhiên / đất ẩm thoáng khí vừa phải</option>
+              <option value="anaerobic_deep">Chôn lấp sâu / thiếu oxi (yếm khí) hoặc nhiệt độ thấp</option>
+              <option value="warm_compost">Ấm áp, độ ẩm cân bằng & có vi sinh vật/oxi (tối ưu cho hữu cơ)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KHỐI 2: THỜI GIAN PHÂN HỦY & SO SÁNH PHƯƠNG THỨC XỬ LÝ ==================== -->
+    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 fade-in space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="inline-block text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-1 rounded-lg mb-1.5">
+          BƯỚC 2 • THỜI GIAN PHÂN HỦY & ĐÁNH GIÁ RỦI RO MÔI TRƯỜNG
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Thời gian phân hủy ước tính & So sánh cách xử lý</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Thời gian phân hủy phụ thuộc mạnh vào cấu trúc hóa học (mạch cellulose/protein dễ phân hủy sinh học so với mạch polymer bền vững như PE/PET hoặc kim loại/pin) cùng oxi, nhiệt độ, độ ẩm và vi sinh vật.
+        </p>
+      </div>
+
+      <!-- Thẻ hiển thị thời gian phân hủy + Thanh thang đo trực quan -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-slate-50 rounded-2xl p-5 border border-slate-200">
+        <div class="lg:col-span-5 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Khoảng thời gian phân hủy ước tính</div>
+          <div id="decomp-range-display" class="text-2xl sm:text-3xl font-extrabold text-slate-900">--</div>
+          <p id="decomp-condition-note" class="text-xs text-slate-600 leading-relaxed">--</p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+            <span>Mức độ tồn lưu lâu dài trong môi trường</span>
+            <span id="decomp-severity-label" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">--</span>
+          </div>
+          <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden p-0.5">
+            <div id="decomp-progress-bar" class="h-full rounded-full transition-all duration-300 bg-emerald-500" style="width: 25%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+            <span>Vài tuần – vài tháng</span>
+            <span>Vài năm – vài chục năm</span>
+            <span>Hàng trăm năm</span>
+            <span>Rất lâu / Nguy hại tích lũy</span>
+          </div>
+          <div id="decomp-chemistry-note" class="text-xs bg-white p-3 rounded-xl border border-slate-200 text-slate-700 leading-relaxed">
+            <!-- Giải thích cơ chế phân hủy -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng so sánh 3 cách xử lý: Đốt lộ thiên vs Chôn lấp vs Phân loại/Tái chế/Xử lý xanh -->
+      <div>
+        <h3 class="text-sm font-extrabold text-slate-900 mb-3">
+          So sánh tác động theo phương thức xử lý (với khối lượng <span id="compare-mass-label" class="text-emerald-700">1.0 kg</span> chất thải đã chọn)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Cột 1: Đốt lộ thiên -->
+          <div id="card-open_burn" class="rounded-2xl border-2 border-slate-200 bg-white p-4 space-y-2.5 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">Đốt lộ thiên</span>
+              <span id="tag-open_burn" class="text-[11px] font-bold text-slate-400"></span>
+            </div>
+            <div class="text-xl font-extrabold text-rose-700" id="co2-open_burn">0.00 kg CO₂e</div>
+            <p class="text-xs text-slate-700 leading-relaxed" id="desc-open_burn">--</p>
+            <div class="text-[11px] font-semibold text-rose-900 bg-rose-50 border border-rose-200/80 rounded-lg p-2.5" id="tox-open_burn">
+              <!-- Nguy cơ khí độc -->
+            </div>
+          </div>
+
+          <!-- Cột 2: Chôn lấp -->
+          <div id="card-landfill" class="rounded-2xl border-2 border-slate-200 bg-white p-4 space-y-2.5 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Chôn lấp / Rác hỗn hợp</span>
+              <span id="tag-landfill" class="text-[11px] font-bold text-slate-400"></span>
+            </div>
+            <div class="text-xl font-extrabold text-amber-800" id="co2-landfill">0.00 kg CO₂e</div>
+            <p class="text-xs text-slate-700 leading-relaxed" id="desc-landfill">--</p>
+            <div class="text-[11px] font-semibold text-amber-950 bg-amber-50 border border-amber-200/80 rounded-lg p-2.5" id="tox-landfill">
+              <!-- Nguy cơ nước rỉ rác / khí CH4 / kim loại nặng -->
+            </div>
+          </div>
+
+          <!-- Cột 3: Phân loại đúng / Tái chế / Xử lý xanh -->
+          <div id="card-sorting_green" class="rounded-2xl border-2 border-slate-200 bg-white p-4 space-y-2.5 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Phân loại & Xử lý xanh</span>
+              <span id="tag-sorting_green" class="text-[11px] font-bold text-slate-400"></span>
+            </div>
+            <div class="text-xl font-extrabold text-emerald-700" id="co2-sorting_green">0.00 kg CO₂e</div>
+            <p class="text-xs text-slate-700 leading-relaxed" id="desc-sorting_green">--</p>
+            <div class="text-[11px] font-semibold text-emerald-950 bg-emerald-50 border border-emerald-200/80 rounded-lg p-2.5" id="tox-sorting_green">
+              <!-- Lợi ích giảm tải & an toàn -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KHỐI 3: GIẢI PHÁP CỤ THỂ (HÓA HỌC XANH & HÀNH ĐỘNG THỰC TIỄN) ==================== -->
+    <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 fade-in space-y-5">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="inline-block text-xs font-bold text-purple-800 bg-purple-100 px-2.5 py-1 rounded-lg mb-1.5">
+          BƯỚC 3 • GIẢI PHÁP CỤ THỂ THEO HÓA HỌC XANH & THỰC TIỄN
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Giải pháp Hóa học xanh & Hành động cụ thể</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Giải pháp được cá nhân hóa theo loại chất thải <strong id="sol-subtype-title" class="text-slate-900">--</strong> và cách xử lý <strong id="sol-method-title" class="text-emerald-700">--</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Nguyên lý Hóa học xanh -->
+        <div class="lg:col-span-5 rounded-2xl bg-emerald-950 text-white p-5 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Nguyên lý Hóa học xanh áp dụng</div>
+          <h3 id="green-principle-heading" class="text-lg font-extrabold leading-snug">--</h3>
+          <p id="green-principle-desc" class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">--</p>
+          <div class="pt-2 border-t border-emerald-800/80 text-xs text-emerald-200 leading-relaxed">
+            <strong>Tư duy cốt lõi:</strong> Ưu tiên ngăn ngừa phát sinh chất thải và độc tính ngay từ đầu thay vì xử lý phần ngọn sau khi ô nhiễm đã xảy ra.
+          </div>
+        </div>
+
+        <!-- Các bước hành động cụ thể cho Học sinh / Gia đình / Nhà trường -->
+        <div class="lg:col-span-7 rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Các bước hành động cụ thể & Lưu ý an toàn</h3>
+          <ol id="action-steps-list" class="space-y-2.5 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+            <!-- Render bằng JS -->
+          </ol>
+          <div id="safety-alert-box" class="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-950 leading-relaxed">
+            <!-- Cảnh báo an toàn -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KHỐI 4: LẬP LUẬN HỌC SINH & XUẤT / IN BÁO CÁO ==================== -->
+    <section id="investigation-report-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start fade-in">
+      <!-- Cột trái: Kiểm tra lập luận ngắn của học sinh -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4 no-print">
+        <div>
+          <span class="inline-block text-xs font-bold text-teal-800 bg-teal-100 px-2.5 py-1 rounded-lg mb-1.5">
+            BƯỚC 4 • LẬP LUẬN KHOA HỌC & HỒ SƠ SỐ
+          </span>
+          <h2 class="text-xl font-extrabold text-slate-900">Tự kiểm tra lập luận của bạn</h2>
+          <p class="text-xs text-slate-600 mt-1">
+            Trả lời ngắn gọn: Vì sao loại rác này phân hủy lâu (hoặc dễ phân hủy) và vì sao giải pháp bạn chọn tốt hơn?
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="learner-name" class="block text-xs font-bold text-slate-700 mb-1">Họ tên / Nhóm</label>
+            <input type="text" id="learner-name" placeholder="VD: Nhóm Xanh - 9A1" oninput="syncReport()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label for="learner-school" class="block text-xs font-bold text-slate-700 mb-1">Lớp / Trường</label>
+            <input type="text" id="learner-school" placeholder="VD: THCS / THPT..." oninput="syncReport()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="learner-reasoning" class="block text-xs font-bold text-slate-700">Lập luận của học sinh</label>
+            <button type="button" onclick="fillSuggestedReasoning()" class="text-xs font-bold text-emerald-700 hover:underline">
+              Điền mẫu gợi ý
+            </button>
+          </div>
+          <textarea id="learner-reasoning" rows="5" oninput="evaluateLearnerReasoning()" placeholder="Nêu cấu trúc/điều kiện phân hủy của chất thải, rủi ro khi xử lý sai cách (như đốt nhựa sinh khí độc/chôn lấp rỉ rác) và lợi ích của giải pháp Hóa học xanh..." class="w-full rounded-xl border border-slate-300 p-3 text-sm leading-relaxed focus:border-emerald-600 focus:outline-none"></textarea>
+        </div>
+
+        <!-- Chỉ báo tự kiểm tra lập luận -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between font-bold text-slate-800">
+            <span>Mức độ đầy đủ lập luận:</span>
+            <span id="reasoning-badge" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700">0/3 ý</span>
+          </div>
+          <div id="chk-decomp" class="text-slate-600">⬜ Giải thích lý do thời gian phân hủy dài/ngắn hoặc điều kiện môi trường</div>
+          <div id="chk-risk" class="text-slate-600">⬜ Chỉ ra tác hại/khí thải/rủi ro của cách xử lý kém tối ưu</div>
+          <div id="chk-solution" class="text-slate-600">⬜ Nêu giải pháp Hóa học xanh hoặc hành động phân loại/giảm thiểu cụ thể</div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button type="button" onclick="copyReportSummary()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+            Sao chép tóm tắt
+          </button>
+          <button type="button" onclick="window.print()" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+            Xuất / In báo cáo
+          </button>
+        </div>
+      </div>
+
+      <!-- Cột phải: Bản báo cáo phân tích rác & giải pháp hoàn chỉnh -->
+      <div id="report-print-area" class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200 space-y-4">
+        <div class="border-b-2 border-emerald-700 pb-3.5 flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">BÁO CÁO PHÂN TÍCH RÁC & GIẢI PHÁP</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">EcoSort & CarbonTrace – Hồ sơ thực hành STEM</h3>
+          </div>
+          <div class="text-right text-xs text-slate-600">
+            <div><strong>Người/Nhóm thực hiện:</strong> <span id="rep-name">Chưa điền</span></div>
+            <div><strong>Lớp/Trường:</strong> <span id="rep-school">Chưa điền</span></div>
+            <div><strong>Ngày lập:</strong> <span id="rep-date">--/--/2026</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+          <div><span class="text-slate-500">Nhóm phân loại:</span> <strong id="rep-group" class="text-slate-900">--</strong></div>
+          <div><span class="text-slate-500">Loại chất thải:</span> <strong id="rep-subtype" class="text-slate-900">--</strong></div>
+          <div><span class="text-slate-500">Khối lượng ước tính:</span> <strong id="rep-mass" class="text-slate-900">--</strong></div>
+          <div><span class="text-slate-500">Thời gian phân hủy:</span> <strong id="rep-decomp" class="text-emerald-800">--</strong></div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1.5">So sánh phát thải CO₂e & rủi ro theo cách xử lý</h4>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr>
+                  <th class="p-2.5">Phương thức xử lý</th>
+                  <th class="p-2.5">CO₂e ước tính</th>
+                  <th class="p-2.5">Lưu ý môi trường & an toàn</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5 font-semibold text-rose-800">Đốt lộ thiên</td>
+                  <td class="p-2.5 font-bold" id="rep-co2-burn">--</td>
+                  <td class="p-2.5 text-slate-600" id="rep-note-burn">--</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-amber-900">Chôn lấp / Hỗn hợp</td>
+                  <td class="p-2.5 font-bold" id="rep-co2-landfill">--</td>
+                  <td class="p-2.5 text-slate-600" id="rep-note-landfill">--</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-emerald-800">Phân loại & Xử lý xanh</td>
+                  <td class="p-2.5 font-bold" id="rep-co2-green">--</td>
+                  <td class="p-2.5 text-slate-600" id="rep-note-green">--</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">Giải pháp Hóa học xanh & Hành động ưu tiên</h4>
+          <p id="rep-green-summary" class="text-xs text-slate-700 leading-relaxed bg-emerald-50/60 p-3 rounded-xl border border-emerald-200/70">--</p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">Lập luận của học sinh</h4>
+          <p id="rep-reasoning" class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200/80 italic">
+            (Chưa nhập lập luận của học sinh)
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 no-print">
+    EcoSort & CarbonTrace – Ứng dụng học tập STEM định hướng Hóa học xanh & Năng lực số (Thông tư 02/2025/TT-BGDĐT). Phân tích ảnh chạy cục bộ trên trình duyệt.
+  </footer>
+
+  <script>
+    // ==================== DỮ LIỆU PHÂN LOẠI RÁC, PHÂN HỦY & HÓA HỌC XANH ====================
+    const WASTE_GROUPS = {
+      organic: {
+        label: 'Chất thải hữu cơ dễ phân hủy',
+        badgeClass: 'bg-emerald-100 text-emerald-900',
+        subtypes: [
+          {
+            id: 'food_peel',
+            name: 'Rau củ, vỏ trái cây & thức ăn thừa thực vật',
+            decompRange: '2 tuần – 3 tháng',
+            progressPct: 18,
+            barClass: 'bg-emerald-500',
+            severityLabel: 'Phân hủy sinh học nhanh',
+            defaultMass: 0.8,
+            chemistryNote: 'Chứa nhiều cellulose, đường, tinh bột và nước nên vi sinh vật, nấm và giun đất dễ phân giải khi có độ ẩm và oxi phù hợp.',
+            co2Factors: { open_burn: 1.45, landfill: 0.85, sorting_green: 0.12 },
+            burnNote: 'Cháy dở do độ ẩm cao, sinh khói, bụi mịn và CO₂; lãng phí nguồn dinh dưỡng hữu cơ.',
+            landfillNote: 'Nếu bị chôn lấp yếm khí sâu, vi sinh vật kỵ khí có thể sinh khí methane (CH₄) – khí nhà kính mạnh hơn CO₂.',
+            greenNote: 'Ủ phân compost hiếu khí hoặc chế phẩm vi sinh tạo mùn hữu cơ cải tạo đất, khép kín vòng tuần hoàn carbon.',
+            greenPrincipleTitle: 'Tận dụng tài nguyên & Thiết kế vòng tuần hoàn tự nhiên',
+            greenPrincipleDesc: 'Biến phụ phẩm sinh học thành phân bón/chế phẩm hữu cơ thay vì bỏ đi hoặc đốt, giảm nhu cầu phân bón vô cơ hóa học.',
+            actions: [
+              'Tách riêng vỏ rau củ, bã trà/cà phê, thức ăn thừa thực vật khỏi túi nilon và hộp nhựa trước khi đổ.',
+              'Làm ráo bớt nước dư để tránh rỉ nước gây mùi khi thu gom trong gia đình hoặc căn tin trường.',
+              'Ủ phân hữu cơ (compost) có đảo trộn thoáng khí hoặc giao cho đơn vị xử lý chất thải hữu cơ địa phương.'
+            ],
+            safetyAlert: 'Lưu ý an toàn: Không đổ dầu mỡ thừa lượng lớn hoặc thức ăn ôi thiu chứa mầm bệnh bừa bãi; đảm bảo khu ủ thoáng khí, tránh phát sinh mùi khó chịu và côn trùng.'
+          },
+          {
+            id: 'garden_leaf',
+            name: 'Cành lá khô, vỏ trứng & phế phẩm vườn',
+            decompRange: '1 – 6 tháng',
+            progressPct: 26,
+            barClass: 'bg-emerald-500',
+            severityLabel: 'Phân hủy sinh học tương đối nhanh',
+            defaultMass: 1.5,
+            chemistryNote: 'Lá khô và cành nhỏ giàu cellulose và lignin; thời gian phân hủy nhanh hay chậm phụ thuộc kích thước vụn, độ ẩm và hệ vi sinh.',
+            co2Factors: { open_burn: 1.60, landfill: 0.70, sorting_green: 0.10 },
+            burnNote: 'Đốt lá khô, cành cây tại vườn/đường phố sinh khói bụi PM2.5, CO, CO₂ và dễ gây cháy lan.',
+            landfillNote: 'Chiếm thể tích thu gom nếu không cắt nhỏ, phân hủy chậm hơn khi thiếu ẩm.',
+            greenNote: 'Băm nhỏ làm lớp phủ giữ ẩm gốc cây hoặc phối trộn tỉ lệ hợp lý với rác hữu cơ ẩm khi ủ compost.',
+            greenPrincipleTitle: 'Phòng ngừa ô nhiễm khói bụi & Tái sử dụng sinh khối',
+            greenPrincipleDesc: 'Tránh đốt sinh khối lộ thiên gây ô nhiễm không khí cục bộ; chuyển hóa thành lớp phủ bảo vệ đất và giữ ẩm.',
+            actions: [
+              'Không đốt lá khô, cành cây quanh sân trường hoặc khu dân cư vào mùa nắng hanh.',
+              'Băm nhỏ hoặc nghiền vụn để tăng diện tích tiếp xúc, giúp quá trình phân hủy sinh học diễn ra đều hơn.',
+              'Dùng làm lớp phủ bề mặt chậu cây/bồn hoa giúp hạn chế bốc hơi nước và xói mòn đất.'
+            ],
+            safetyAlert: 'Lưu ý an toàn: Tuyệt đối không đốt lá khô gần khu dân cư, trạm xăng, dây điện hoặc bãi rác có lẫn nhựa.'
+          }
+        ]
+      },
+      recyclable: {
+        label: 'Chất thải có khả năng tái chế (nhựa PET/PP, giấy, kim loại)',
+        badgeClass: 'bg-sky-100 text-sky-900',
+        subtypes: [
+          {
+            id: 'pet_pp_bottle',
+            name: 'Chai nước nhựa PET / Hộp nhựa PP sạch',
+            decompRange: '100 – 450 năm (trong tự nhiên)',
+            progressPct: 82,
+            barClass: 'bg-amber-500',
+            severityLabel: 'Tồn lưu rất lâu nếu không tái chế',
+            defaultMass: 0.5,
+            chemistryNote: 'Polyethylene terephthalate (PET) và Polypropylene (PP) có liên kết polymer bền vững, khó bị vi sinh vật tự nhiên phân cắt nhanh.',
+            co2Factors: { open_burn: 2.95, landfill: 0.35, sorting_green: 0.55 },
+            burnNote: 'Đốt nhựa tạo CO₂ cùng khói độc, muội than và các hợp chất độc hại (như CO, PAH) gây hại đường hô hấp.',
+            landfillNote: 'Tồn tại hàng trăm năm trong đất, chiếm diện tích chôn lấp và có thể phân rã thành vi nhựa theo thời gian.',
+            greenNote: 'Rửa sạch, làm bẹp giảm thể tích vận chuyển và đưa vào chuỗi tái chế nhựa nguyên liệu, tiết kiệm năng lượng hơn sản xuất từ dầu mỏ.',
+            greenPrincipleTitle: 'Nâng cao hiệu suất tài nguyên & Tái chế khép kín',
+            greenPrincipleDesc: 'Giữ giá trị vật liệu polymer thông qua thu gom sạch và tái chế thay vì đốt bỏ hoặc khai thác nguyên liệu hóa thạch mới.',
+            actions: [
+              'Đổ hết nước thừa, tráng sơ chai/hộp nhựa và để ráo nước trước khi bỏ vào thùng rác tái chế.',
+              'Tháo nắp/bóp dẹp chai nhựa để giảm thể tích, giúp xe thu gom chở được nhiều hơn trên mỗi chuyến.',
+              'Ưu tiên dùng bình nước cá nhân dùng nhiều lần để giảm ngay từ đầu số lượng chai nhựa phát sinh.'
+            ],
+            safetyAlert: 'Lưu ý an toàn: Không dùng chai nhựa PET dùng 1 lần để đựng nước nóng hoặc hóa chất tẩy rửa; không đốt chai nhựa trong mọi trường hợp.'
+          },
+          {
+            id: 'clean_paper_metal',
+            name: 'Giấy bìa carton sạch & Lon nhôm/kim loại',
+            decompRange: 'Giấy: 2 – 6 tháng | Nhôm/kim loại: 50 – 200+ năm',
+            progressPct: 45,
+            barClass: 'bg-sky-500',
+            severityLabel: 'Giá trị tái chế cao khi giữ sạch',
+            defaultMass: 0.7,
+            chemistryNote: 'Giấy có nguồn gốc xơ sợi cellulose dễ phân hủy hơn nhựa nhưng tái chế giúp giữ rừng; nhôm tái chế tiết kiệm tới ~90–95% điện năng so với luyện nhôm từ quặng bauxite.',
+            co2Factors: { open_burn: 1.80, landfill: 0.45, sorting_green: 0.25 },
+            burnNote: 'Đốt giấy bìa và lon có lớp sơn/mực in gây khói bụi, khí thải và mất hoàn toàn giá trị tái chế.',
+            landfillNote: 'Giấy dính rác ẩm dễ mục nát và sinh khí gây mùi; kim loại tồn lưu lâu và gây lãng phí tài nguyên khoáng sản.',
+            greenNote: 'Giữ giấy khô, phẳng, không dính dầu mỡ; tráng sạch lon nhôm/thiếc và phân loại riêng để tái chế hiệu quả.',
+            greenPrincipleTitle: 'Tiết kiệm năng lượng quy trình & Bảo tồn tài nguyên',
+            greenPrincipleDesc: 'Tái chế nhôm và giấy giảm mạnh điện năng/nhiên liệu tiêu thụ và hạn chế chặt hạ cây xanh hoặc khai thác quặng.',
+            actions: [
+              'Gấp gọn thùng carton, giữ giấy vở cũ khô ráo, không trộn lẫn với thức ăn thừa làm ướt giấy.',
+              'Tráng sạch cặn đồ uống bên trong lon nhôm trước khi bỏ vào điểm thu gom tái chế.',
+              'Tận dụng mặt giấy còn trống làm giấy nháp trong học tập trước khi đưa đi tái chế.'
+            ],
+            safetyAlert: 'Lưu ý an toàn: Cẩn thận mép sắc của lon kim loại đã mở nắp hoặc dây kim loại khi thu gom và nén gọn.'
+          }
+        ]
+      },
+      hard_plastic: {
+        label: 'Chất thải khó phân hủy / nhựa dùng một lần / túi nilon',
+        badgeClass: 'bg-amber-100 text-amber-950',
+        subtypes: [
+          {
+            id: 'plastic_bag_wrap',
+            name: 'Túi nilon mỏng, màng bọc & hộp xốp/nhựa dùng 1 lần',
+            decompRange: '100 – 500+ năm',
+            progressPct: 92,
+            barClass: 'bg-rose-500',
+            severityLabel: 'Tồn lưu rất lâu & dễ phát tán môi trường',
+            defaultMass: 0.4,
+            chemistryNote: 'Nhựa polyethylene (PE) / polystyrene (PS) có cấu trúc mạch carbon bền vững, nhẹ nên dễ bị gió cuốn vào cống rãnh, sông suối và phân mảnh thành vi nhựa.',
+            co2Factors: { open_burn: 3.15, landfill: 0.40, sorting_green: 0.65 },
+            burnNote: 'Cực kỳ nguy hiểm khi đốt lộ thiên: sinh khói độc, CO, muội than, các hợp chất hữu cơ độc hại và làm ô nhiễm không khí nghiêm trọng.',
+            landfillNote: 'Tồn lưu lâu dài, cản trở thoát nước/thoát khí tại bãi chôn lấp và phát tán vi nhựa ra môi trường.',
+            greenNote: 'Giảm tối đa túi nilon/hộp dùng 1 lần ngay từ nguồn; gom sạch, khô để chuyển giao cho cơ sở tái chế nhựa phù hợp thay vì đốt.',
+            greenPrincipleTitle: 'Phòng ngừa từ đầu nguồn & Giảm độc tính phát thải',
+            greenPrincipleDesc: 'Áp dụng nguyên lý phòng ngừa: hạn chế tạo ra rác nhựa khó phân hủy và tuyệt đối tránh đốt rác tạo khí độc.',
+            actions: [
+              'Mang túi vải, giỏ đựng hoặc hộp đựng thực phẩm cá nhân khi đi chợ, mua đồ ăn sáng.',
+              'Giũ sạch vụn thức ăn, làm khô túi/hộp nhựa sạch trước khi gom phân loại, không vứt bừa bãi ra kênh rạch.',
+              'Không tự ý đốt túi nilon hay hộp xốp trong sân nhà hoặc bãi đất trống.'
+            ],
+            safetyAlert: 'Cảnh báo an toàn: Tuyệt đối không hít khói khi đốt nhựa/túi nilon vì chứa nhiều khí độc và bụi mịn gây tổn thương hô hấp và sức khỏe lâu dài.'
+          },
+          {
+            id: 'dirty_food_packaging',
+            name: 'Vỏ hộp sữa giấy / bao bì thực phẩm dính dầu mỡ',
+            decompRange: '5 – 50+ năm (tùy lớp màng ghép/nhựa)',
+            progressPct: 68,
+            barClass: 'bg-amber-500',
+            severityLabel: 'Khó phân hủy nếu dính bẩn & ghép lớp',
+            defaultMass: 0.5,
+            chemistryNote: 'Hộp sữa giấy thường gồm nhiều lớp (giấy, polyethylene, đôi khi có lớp nhôm mỏng); dầu mỡ bám trên bao bì làm giảm khả năng tái chế và gây mùi.',
+            co2Factors: { open_burn: 2.30, landfill: 0.65, sorting_green: 0.40 },
+            burnNote: 'Đốt bao bì ghép lớp sinh khói độc, mùi khét và khí thải độc hại, không an toàn cho sức khỏe.',
+            landfillNote: 'Phần giấy ẩm và cặn thức ăn dễ phân hủy sinh mùi/nước rỉ rác, trong khi lớp màng nhựa tồn lưu lâu hơn.',
+            greenNote: 'Tách/gạt bỏ cặn thức ăn, tráng sơ bằng nước ít/nước rửa chén loãng, phơi khô trước khi đưa vào luồng tái chế phù hợp.',
+            greenPrincipleTitle: 'Tối ưu hóa quy trình tách loại & Giảm phát thải thứ cấp',
+            greenPrincipleDesc: 'Sơ chế sạch tại nguồn giúp nâng cao hiệu quả tái chế và tránh phát sinh ô nhiễm thứ cấp trong quá trình thu gom.',
+            actions: [
+              'Uống/dùng hết phần bên trong, dốc ráo và tráng nhanh hộp sữa bằng một lượng nước nhỏ.',
+              'Để ráo/phơi khô trước khi gom riêng thay vì vứt lẫn với rác ướt gây bốc mùi.',
+              'Chuyển sang hộp/bình đựng tái sử dụng nhiều lần nếu dùng thường xuyên ở trường hoặc ở nhà.'
+            ],
+            safetyAlert: 'Lưu ý an toàn: Không dùng hóa chất tẩy rửa mạnh nồng độ cao để rửa bao bì thực phẩm rồi xả bừa bãi ra nguồn nước.'
+          }
+        ]
+      },
+      hazardous: {
+        label: 'Chất thải nguy hại / cần xử lý đặc biệt (pin, bao bì dính dầu mỡ/hóa chất)',
+        badgeClass: 'bg-rose-100 text-rose-900',
+        subtypes: [
+          {
+            id: 'used_battery',
+            name: 'Pin cũ, ắc quy nhỏ & linh kiện điện tử thải bỏ',
+            decompRange: '100+ năm (kim loại nặng tồn lưu vĩnh viễn)',
+            progressPct: 96,
+            barClass: 'bg-rose-600',
+            severityLabel: 'Nguy hại cao – Cần thu gom riêng biệt',
+            defaultMass: 0.3,
+            chemistryNote: 'Pin/linh kiện có thể chứa các kim loại nặng hoặc hợp chất hóa học độc hại (như kẽm, mangan, chì, niken, dung dịch điện phân); không bị phân hủy sinh học thành chất vô hại.',
+            co2Factors: { open_burn: 2.60, landfill: 0.90, sorting_green: 0.30 },
+            burnNote: 'Cực kỳ nguy hiểm: Đốt pin có thể gây nổ, bắn hóa chất/kim loại nóng chảy và phát tán hơi độc.',
+            landfillNote: 'Khi vỏ pin ăn mòn trong bãi rác, kim loại nặng và chất điện phân có thể rò rỉ vào đất và nguồn nước ngầm.',
+            greenNote: 'Thu gom riêng vào điểm thu hồi pin thải bỏ của nhà trường/phường/xã để xử lý chuyên dụng theo quy định.',
+            greenPrincipleTitle: 'Hóa học an toàn hơn & Kiểm soát độc tính nghiêm ngặt',
+            greenPrincipleDesc: 'Ngăn chặn rò rỉ chất độc hại ra đất, nước và không khí bằng cách cô lập và chuyển giao đúng luồng xử lý nguy hại.',
+            actions: [
+              'Bỏ riêng pin đã qua sử dụng vào hộp/điểm thu gom pin cũ (không bỏ chung với rác sinh hoạt thông thường).',
+              'Dán băng keo cách điện lên hai cực đối với một số loại pin lớn/pin lithium trước khi lưu giữ tạm thời để tránh chập mạch.',
+              'Ưu tiên dùng pin sạc chất lượng tốt cho thiết bị dùng thường xuyên để giảm số lượng pin thải bỏ.'
+            ],
+            safetyAlert: 'Cảnh báo nguy hiểm: Tuyệt đối không ném pin vào lửa, không đục/bẻ vỡ vỏ pin hoặc vứt bừa bãi ra ao hồ, nguồn nước.'
+          },
+          {
+            id: 'chemical_container',
+            name: 'Chai lọ/bao bì chứa dư lượng hóa chất tẩy rửa, sơn, dung môi',
+            decompRange: '50 – 300+ năm (tùy vỏ nhựa/kim loại & dư lượng)',
+            progressPct: 88,
+            barClass: 'bg-rose-600',
+            severityLabel: 'Rủi ro hóa học – Cần xử lý thận trọng',
+            defaultMass: 0.6,
+            chemistryNote: 'Dư lượng chất tẩy rửa mạnh, dung môi hữu cơ, sơn hoặc thuốc bảo vệ thực vật có thể gây độc cho thủy sinh, đất và đường hô hấp.',
+            co2Factors: { open_burn: 3.10, landfill: 0.85, sorting_green: 0.45 },
+            burnNote: 'Đốt chai lọ dính dung môi/sơn dễ bùng cháy mạnh và sinh khói khí độc hại.',
+            landfillNote: 'Dư lượng hóa chất có thể ngấm theo nước mưa gây ô nhiễm đất và nguồn nước.',
+            greenNote: 'Sử dụng hết lượng hóa chất theo đúng hướng dẫn, không trộn lẫn hóa chất lung tung và chuyển giao theo hướng dẫn xử lý rác nguy hại/địa phương.',
+            greenPrincipleTitle: 'Giảm thiểu độc tính & Phòng ngừa sự cố hóa học',
+            greenPrincipleDesc: 'Kiểm soát chặt chẽ hóa chất từ khâu sử dụng đến thải bỏ, tránh phản ứng tạo khí độc hoặc gây cháy nổ.',
+            actions: [
+              'Đọc kỹ nhãn hướng dẫn sử dụng, dùng đúng liều lượng cần thiết, không pha trộn tùy tiện các chất tẩy rửa (như Javel với chất có acid).',
+              'Giữ nguyên nhãn nhận diện trên chai lọ khi lưu giữ tạm để tránh nhầm lẫn với nước uống/thực phẩm.',
+              'Đưa đến điểm thu gom chất thải nguy hại/đặc biệt theo quy định thay vì đổ thẳng ra cống rãnh.'
+            ],
+            safetyAlert: 'Cảnh báo an toàn: Tránh tiếp xúc trực tiếp da/mắt với dư lượng hóa chất; luôn làm việc ở nơi thông thoáng và rửa tay sạch sau thao tác.'
+          }
+        ]
+      }
+    };
+
+    const SAMPLE_CARDS = [
+      {
+        id: 'pet_sample',
+        title: 'Chai nhựa PET & túi nilon',
+        tag: 'Nhựa / Tái chế & Khó phân hủy',
+        group: 'recyclable',
+        subtype: 'pet_pp_bottle',
+        mass: 0.6,
+        method: 'sorting_green',
+        env: 'normal',
+        signalHint: 'Ảnh minh họa chai nhựa trong suốt & bao bì nhựa: bề mặt bóng/nhẵn, tông xanh nhạt và trắng sáng.',
+        svg: `
+          <svg viewBox="0 0 420 240" class="w-full h-auto">
+            <rect width="420" height="240" fill="#f0fdf4"/>
+            <!-- Chai nhựa PET -->
+            <rect x="115" y="45" width="76" height="145" rx="14" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="2.5"/>
+            <rect x="137" y="24" width="32" height="23" rx="4" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+            <rect x="118" y="96" width="70" height="44" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+            <text x="153" y="122" text-anchor="middle" fill="#0c4a6e" font-size="13" font-weight="bold">PET #1</text>
+            <!-- Túi nilon -->
+            <path d="M235 80 L315 80 L330 190 L220 190 Z" fill="#ffffff" fill-opacity="0.85" stroke="#64748b" stroke-width="2.5"/>
+            <text x="275" y="142" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold">TÚI NILON</text>
+            <text x="275" y="160" text-anchor="middle" fill="#64748b" font-size="10">Khó phân hủy</text>
+          </svg>`
+      },
+      {
+        id: 'milk_dirty_sample',
+        title: 'Vỏ hộp sữa giấy / bao bì bẩn',
+        tag: 'Bao bì ghép lớp / Dính cặn',
+        group: 'hard_plastic',
+        subtype: 'dirty_food_packaging',
+        mass: 0.5,
+        method: 'landfill',
+        env: 'normal',
+        signalHint: 'Ảnh minh họa hộp giấy/bao bì có sắc trắng-xanh-vàng và vùng vệt cặn/độ ẩm không đều.',
+        svg: `
+          <svg viewBox="0 0 420 240" class="w-full h-auto">
+            <rect width="420" height="240" fill="#fffbeb"/>
+            <polygon points="145,45 275,45 295,80 125,80" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <rect x="125" y="80" width="170" height="115" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+            <rect x="140" y="96" width="140" height="42" rx="6" fill="#dbeafe"/>
+            <text x="210" y="122" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">HỘP SỮA / BAO BÌ</text>
+            <ellipse cx="235" cy="168" rx="34" ry="12" fill="#fcd34d" fill-opacity="0.75"/>
+            <text x="210" y="186" text-anchor="middle" fill="#92400e" font-size="10" font-weight="bold">Cần tráng sạch & làm ráo</text>
+          </svg>`
+      },
+      {
+        id: 'organic_sample',
+        title: 'Rau củ & vỏ trái cây hữu cơ',
+        tag: 'Hữu cơ dễ phân hủy',
+        group: 'organic',
+        subtype: 'food_peel',
+        mass: 0.9,
+        method: 'sorting_green',
+        env: 'warm_compost',
+        signalHint: 'Ảnh minh họa nhóm thực phẩm/vỏ quả: sắc xanh lá, vàng cam, nâu đất tự nhiên và kết cấu mềm.',
+        svg: `
+          <svg viewBox="0 0 420 240" class="w-full h-auto">
+            <rect width="420" height="240" fill="#ecfdf5"/>
+            <!-- Lá xanh -->
+            <ellipse cx="145" cy="128" rx="56" ry="34" transform="rotate(-18 145 128)" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="102" y1="142" x2="188" y2="114" stroke="#dcfce7" stroke-width="2"/>
+            <!-- Vỏ quả vàng -->
+            <path d="M225 155 Q270 65 320 155 Q272 175 225 155 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+            <circle cx="272" cy="130" r="14" fill="#eab308"/>
+            <text x="210" y="212" text-anchor="middle" fill="#14532d" font-size="12" font-weight="bold">RÁC HỮU CƠ – PHÙ HỢP Ủ COMPOST</text>
+          </svg>`
+      },
+      {
+        id: 'battery_sample',
+        title: 'Pin cũ / linh kiện / cặn hóa chất',
+        tag: 'Chất thải nguy hại',
+        group: 'hazardous',
+        subtype: 'used_battery',
+        mass: 0.4,
+        method: 'landfill',
+        env: 'anaerobic_deep',
+        signalHint: 'Ảnh minh họa pin/linh kiện: tông xám kim loại, đen và vùng màu cảnh báo tương phản cao.',
+        svg: `
+          <svg viewBox="0 0 420 240" class="w-full h-auto">
+            <rect width="420" height="240" fill="#fef2f2"/>
+            <rect x="110" y="55" width="72" height="128" rx="10" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+            <rect x="132" y="38" width="28" height="17" rx="3" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+            <rect x="110" y="75" width="72" height="28" fill="#ef4444"/>
+            <text x="146" y="94" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">PIN CŨ</text>
+            <polygon points="275,62 332,172 218,172" fill="#fef08a" stroke="#dc2626" stroke-width="3"/>
+            <text x="275" y="152" text-anchor="middle" fill="#991b1b" font-size="26" font-weight="bold">!</text>
+            <text x="210" y="214" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">THU GOM RIÊNG – KHÔNG ĐỐT / VỨT LẪN</text>
+          </svg>`
+      },
+      {
+        id: 'ash_burn_sample',
+        title: 'Xỉ than / đốt rác sinh hoạt',
+        tag: 'Tro xỉ & Đốt lộ thiên',
+        group: 'hard_plastic',
+        subtype: 'plastic_bag_wrap',
+        mass: 1.2,
+        method: 'open_burn',
+        env: 'normal',
+        signalHint: 'Ảnh minh họa tro xỉ/đốt rác: độ sáng thấp, sắc tro xám – đen sẫm và bề mặt hạt/vụn cháy.',
+        svg: `
+          <svg viewBox="0 0 420 240" class="w-full h-auto">
+            <rect width="420" height="240" fill="#f8fafc"/>
+            <ellipse cx="210" cy="155" rx="115" ry="34" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+            <ellipse cx="210" cy="148" rx="78" ry="20" fill="#1e293b"/>
+            <!-- Ngọn lửa cảnh báo -->
+            <path d="M185 138 Q195 95 210 115 Q222 85 235 138 Z" fill="#f97316"/>
+            <text x="210" y="212" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold">XỈ / ĐỐT RÁC – CẢNH BÁO KHÓI & KHÍ ĐỘC</text>
+          </svg>`
+      }
+    ];
+
+    // ==================== TRẠNG THÁI ỨNG DỤNG ====================
+    const appState = {
+      activeSampleId: 'pet_sample',
+      isCustomUpload: false,
+      customImageSrc: '',
+      group: 'recyclable',
+      subtype: 'pet_pp_bottle',
+      mass: 0.6,
+      method: 'sorting_green',
+      env: 'normal',
+      canvasAnalysis: {
+        label: 'Tông xanh dương – trắng nhạt',
+        hex: '#38bdf8',
+        summary: 'Độ sáng trung bình–cao, có mảng màu xanh/sáng đặc trưng; gợi ý bước đầu kiểm tra nhóm nhựa/bao bì có thể tái chế hoặc nhựa dùng 1 lần.'
+      }
+    };
+
+    // ==================== KHỞI TẠO ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSampleCards();
+      applySample('pet_sample');
+      const now = new Date();
+      document.getElementById('rep-date').textContent =
+        `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== THẺ MẪU & TẢI ẢNH ====================
+    function renderSampleCards() {
+      const grid = document.getElementById('sample-cards-grid');
+      grid.innerHTML = SAMPLE_CARDS.map(card => `
+        <button type="button" id="sample-card-${card.id}" onclick="applySample('${card.id}')"
+          class="p-3 rounded-xl border text-left transition bg-slate-50/80 border-slate-200 hover:border-emerald-500">
+          <div class="text-[11px] font-bold text-emerald-700">${card.tag}</div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5 leading-snug">${card.title}</div>
+        </button>
+      `).join('');
+    }
+
+    function applySample(sampleId) {
+      const sample = SAMPLE_CARDS.find(s => s.id === sampleId) || SAMPLE_CARDS[0];
+      appState.activeSampleId = sample.id;
+      appState.isCustomUpload = false;
+      appState.group = sample.group;
+      appState.subtype = sample.subtype;
+      appState.mass = sample.mass;
+      appState.method = sample.method;
+      appState.env = sample.env;
+
+      SAMPLE_CARDS.forEach(s => {
+        const el = document.getElementById(`sample-card-${s.id}`);
+        if (el) {
+          el.className = s.id === sample.id
+            ? 'p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/90 text-left shadow-sm transition'
+            : 'p-3 rounded-xl border border-slate-200 bg-slate-50/80 hover:border-emerald-500 text-left transition';
+        }
+      });
+
+      document.getElementById('img-source-badge').textContent = `Mẫu: ${sample.title}`;
+      document.getElementById('img-source-badge').className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900';
+      document.getElementById('img-dimensions').textContent = '420 × 240 px (Mẫu)';
+      document.getElementById('image-preview-box').innerHTML = sample.svg;
+
+      appState.canvasAnalysis = {
+        label: sample.tag,
+        hex: sample.group === 'organic' ? '#22c55e' : sample.group === 'hazardous' ? '#ef4444' : '#0284c7',
+        summary: sample.signalHint
+      };
+      renderCanvasSignalBox();
+
+      syncFormInputs();
+      recalculateWasteAnalysis();
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          appState.isCustomUpload = true;
+          appState.customImageSrc = e.target.result;
+
+          SAMPLE_CARDS.forEach(s => {
+            const el = document.getElementById(`sample-card-${s.id}`);
+            if (el) el.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50/80 hover:border-emerald-500 text-left transition';
+          });
+
+          document.getElementById('img-source-badge').textContent = `Ảnh tải lên: ${file.name}`;
+          document.getElementById('img-source-badge').className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900';
+          document.getElementById('img-dimensions').textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+          document.getElementById('image-preview-box').innerHTML = `
+            <img src="${e.target.result}" alt="Ảnh chất thải người dùng tải lên" class="max-h-[260px] w-auto object-contain rounded-lg" />
+          `;
+
+          // Phân tích đặc trưng pixel cơ bản trên HTML5 Canvas
+          analyzeImageOnCanvas(img);
+          showToast('Đã tải ảnh và phân tích đặc trưng sơ bộ. Hãy kiểm tra & xác nhận loại rác!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function analyzeImageOnCanvas(img) {
+      const canvas = document.getElementById('analysis-canvas');
+      const ctx = canvas.getContext('2d');
+      const sampleW = 64;
+      const sampleH = 64;
+      canvas.width = sampleW;
+      canvas.height = sampleH;
+      ctx.drawImage(img, 0, 0, sampleW, sampleH);
+
+      const data = ctx.getImageData(0, 0, sampleW, sampleH).data;
+      let rSum = 0, gSum = 0, bSum = 0, lumSum = 0, count = 0;
+      let greenDominant = 0, darkAsh = 0, brightPlastic = 0, warmOrganic = 0;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const a = data[i + 3];
+        if (a < 30) continue;
+
+        rSum += r;
+        gSum += g;
+        bSum += b;
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        lumSum += lum;
+        count++;
+
+        if (lum < 65) darkAsh++;
+        if (g > r + 14 && g > b + 10) greenDominant++;
+        if (lum > 185) brightPlastic++;
+        if (r > 150 && g > 95 && b < 110) warmOrganic++;
+      }
+
+      if (count === 0) return;
+
+      const avgR = Math.round(rSum / count);
+      const avgG = Math.round(gSum / count);
+      const avgB = Math.round(bSum / count);
+      const avgLum = Math.round(lumSum / count);
+      const hex = `#${avgR.toString(16).padStart(2, '0')}${avgG.toString(16).padStart(2, '0')}${avgB.toString(16).padStart(2, '0')}`;
+
+      const greenRatio = greenDominant / count;
+      const darkRatio = darkAsh / count;
+      const brightRatio = brightPlastic / count;
+      const warmRatio = warmOrganic / count;
+
+      let suggestedGroup = 'recyclable';
+      let labelText = `Màu TB RGB(${avgR}, ${avgG}, ${avgB})`;
+      let hintText = `Độ sáng trung bình ~${avgLum}/255. `;
+
+      if (greenRatio > 0.22 || warmRatio > 0.28) {
+        suggestedGroup = 'organic';
+        labelText = 'Tông xanh lá / vàng ấm (gợi ý hữu cơ)';
+        hintText += 'Tỷ trọng sắc xanh/vàng ấm cao thường gặp ở rau củ, vỏ quả hoặc sinh khối hữu cơ.';
+      } else if (darkRatio > 0.45) {
+        suggestedGroup = 'hazardous';
+        labelText = 'Tông tối / tro sẫm (cần lưu ý nguy hại/tro xỉ)';
+        hintText += 'Nhiều vùng tối sẫm; hãy kiểm tra kỹ xem có pin cũ, linh kiện, cặn hóa chất hoặc tro xỉ cần xử lý riêng không.';
+      } else if (brightRatio > 0.35) {
+        suggestedGroup = 'hard_plastic';
+        labelText = 'Tông sáng / bề mặt phản quang (gợi ý bao bì/nhựa)';
+        hintText += 'Nhiều vùng sáng/phản quang thường gặp ở bao bì nhựa, túi nilon hoặc hộp giấy/nhựa.';
+      } else {
+        suggestedGroup = 'recyclable';
+        labelText = 'Tông trung tính / đa sắc (gợi ý tái chế/bao bì)';
+        hintText += 'Phân bố màu trung tính; hãy xác nhận vật liệu cụ thể (PET/PP, giấy, kim loại hay bao bì dính bẩn).';
+      }
+
+      appState.canvasAnalysis = { label: labelText, hex, summary: hintText };
+      renderCanvasSignalBox();
+
+      // Gợi ý nhóm ban đầu nhưng vẫn để học sinh chủ động xác nhận/đổi
+      appState.group = suggestedGroup;
+      populateSubtypeSelect(suggestedGroup);
+      document.getElementById('waste-group-select').value = suggestedGroup;
+      recalculateWasteAnalysis();
+    }
+
+    function renderCanvasSignalBox() {
+      document.getElementById('swatch-dot').style.backgroundColor = appState.canvasAnalysis.hex;
+      document.getElementById('swatch-label').textContent = appState.canvasAnalysis.label;
+      document.getElementById('canvas-signal-text').textContent = appState.canvasAnalysis.summary;
+    }
+
+    // ==================== ĐỒNG BỘ SELECT & TÍNH TOÁN ====================
+    function syncFormInputs() {
+      document.getElementById('waste-group-select').value = appState.group;
+      populateSubtypeSelect(appState.group, appState.subtype);
+      document.getElementById('waste-mass-input').value = appState.mass;
+      document.getElementById('disposal-method-select').value = appState.method;
+      document.getElementById('env-condition-select').value = appState.env;
+    }
+
+    function populateSubtypeSelect(groupKey, preferredSubtypeId = null) {
+      const grp = WASTE_GROUPS[groupKey] || WASTE_GROUPS.organic;
+      const select = document.getElementById('waste-subtype-select');
+      select.innerHTML = grp.subtypes.map(st => `<option value="${st.id}">${st.name}</option>`).join('');
+      if (preferredSubtypeId && grp.subtypes.some(st => st.id === preferredSubtypeId)) {
+        select.value = preferredSubtypeId;
+      } else {
+        select.value = grp.subtypes[0].id;
+      }
+      appState.subtype = select.value;
+    }
+
+    function onGroupChange() {
+      appState.group = document.getElementById('waste-group-select').value;
+      populateSubtypeSelect(appState.group);
+      const grp = WASTE_GROUPS[appState.group];
+      const firstSub = grp.subtypes[0];
+      appState.mass = firstSub.defaultMass;
+      document.getElementById('waste-mass-input').value = firstSub.defaultMass;
+      recalculateWasteAnalysis();
+    }
+
+    function onSubtypeChange() {
+      appState.subtype = document.getElementById('waste-subtype-select').value;
+      const grp = WASTE_GROUPS[appState.group];
+      const sub = grp.subtypes.find(s => s.id === appState.subtype) || grp.subtypes[0];
+      appState.mass = sub.defaultMass;
+      document.getElementById('waste-mass-input').value = sub.defaultMass;
+      recalculateWasteAnalysis();
+    }
+
+    function recalculateWasteAnalysis() {
+      appState.group = document.getElementById('waste-group-select').value;
+      appState.subtype = document.getElementById('waste-subtype-select').value;
+      appState.mass = Math.max(0.05, parseFloat(document.getElementById('waste-mass-input').value) || 0.1);
+      appState.method = document.getElementById('disposal-method-select').value;
+      appState.env = document.getElementById('env-condition-select').value;
+
+      const grp = WASTE_GROUPS[appState.group] || WASTE_GROUPS.organic;
+      const sub = grp.subtypes.find(s => s.id === appState.subtype) || grp.subtypes[0];
+
+      // Cập nhật badge nhóm
+      const pill = document.getElementById('category-pill');
+      pill.textContent = grp.label;
+      pill.className = `text-xs font-bold px-2.5 py-1 rounded-full ${grp.badgeClass}`;
+
+      // Cập nhật thời gian phân hủy & điều kiện môi trường
+      let envText = 'Điều kiện tự nhiên / đất ẩm thoáng khí vừa phải.';
+      let adjustedPct = sub.progressPct;
+      if (appState.env === 'anaerobic_deep') {
+        envText = 'Môi trường chôn lấp thiếu oxi hoặc nhiệt độ thấp làm tốc độ phân hủy sinh học chậm đi đáng kể.';
+        adjustedPct = Math.min(100, sub.progressPct + 10);
+      } else if (appState.env === 'warm_compost') {
+        envText = 'Điều kiện ấm áp, độ ẩm cân bằng và giàu vi sinh vật giúp chất hữu cơ phân hủy nhanh và đều hơn.';
+        adjustedPct = Math.max(8, sub.progressPct - 6);
+      }
+
+      document.getElementById('decomp-range-display').textContent = sub.decompRange;
+      document.getElementById('decomp-condition-note').textContent = envText;
+      document.getElementById('decomp-severity-label').textContent = sub.severityLabel;
+      const bar = document.getElementById('decomp-progress-bar');
+      bar.style.width = `${adjustedPct}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ${sub.barClass}`;
+      document.getElementById('decomp-chemistry-note').innerHTML = `<strong>Cơ sở phân hủy:</strong> ${sub.chemistryNote}`;
+
+      // Cập nhật so sánh 3 cách xử lý theo khối lượng
+      document.getElementById('compare-mass-label').textContent = `${appState.mass.toFixed(2)} kg`;
+      const co2Burn = appState.mass * sub.co2Factors.open_burn;
+      const co2Landfill = appState.mass * sub.co2Factors.landfill;
+      const co2Green = appState.mass * sub.co2Factors.sorting_green;
+
+      document.getElementById('co2-open_burn').textContent = `${co2Burn.toFixed(2)} kg CO₂e`;
+      document.getElementById('co2-landfill').textContent = `${co2Landfill.toFixed(2)} kg CO₂e`;
+      document.getElementById('co2-sorting_green').textContent = `${co2Green.toFixed(2)} kg CO₂e`;
+
+      document.getElementById('desc-open_burn').textContent = sub.burnNote;
+      document.getElementById('desc-landfill').textContent = sub.landfillNote;
+      document.getElementById('desc-sorting_green').textContent = sub.greenNote;
+
+      document.getElementById('tox-open_burn').innerHTML =
+        `<strong>Rủi ro khí độc/bụi:</strong> Đốt thủ công dễ sinh khí CO, khói bụi mịn và hợp chất độc hại (đặc biệt khi đốt nhựa/bao bì).`;
+      document.getElementById('tox-landfill').innerHTML =
+        `<strong>Rủi ro bãi rác:</strong> Có thể phát sinh nước rỉ rác, khí nhà kính hoặc tích tụ kim loại nặng/vi nhựa nếu không phân loại.`;
+      document.getElementById('tox-sorting_green').innerHTML =
+        `<strong>Lợi ích Hóa học xanh:</strong> Giảm phát thải không kiểm soát, tối ưu vòng đời vật liệu và bảo vệ môi trường sống.`;
+
+      // Highlight thẻ phương thức đang được chọn
+      ['open_burn', 'landfill', 'sorting_green'].forEach(mKey => {
+        const card = document.getElementById(`card-${mKey}`);
+        const tag = document.getElementById(`tag-${mKey}`);
+        if (mKey === appState.method) {
+          card.className = 'rounded-2xl border-2 border-emerald-600 bg-emerald-50/30 p-4 space-y-2.5 shadow-sm transition';
+          tag.textContent = 'Đang chọn';
+          tag.className = 'text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full';
+        } else {
+          card.className = 'rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5 transition';
+          tag.textContent = '';
+        }
+      });
+
+      // Cập nhật Khối 3: Giải pháp cụ thể
+      const methodNames = {
+        open_burn: 'Đốt lộ thiên (cần thay đổi ngay)',
+        landfill: 'Chôn lấp / Rác hỗn hợp (cần phân loại tối ưu)',
+        sorting_green: 'Phân loại & Xử lý xanh'
+      };
+      document.getElementById('sol-subtype-title').textContent = sub.name;
+      document.getElementById('sol-method-title').textContent = methodNames[appState.method];
+      document.getElementById('green-principle-heading').textContent = sub.greenPrincipleTitle;
+      document.getElementById('green-principle-desc').textContent = sub.greenPrincipleDesc;
+
+      document.getElementById('action-steps-list').innerHTML =
+        sub.actions.map(act => `<li>${act}</li>`).join('');
+
+      let extraMethodWarning = '';
+      if (appState.method === 'open_burn') {
+        extraMethodWarning = ' <strong>Ưu tiên khẩn cấp:</strong> Dừng ngay việc đốt rác lộ thiên, chuyển sang phân loại và giao đúng đơn vị thu gom/xử lý.';
+      } else if (appState.method === 'landfill') {
+        extraMethodWarning = ' <strong>Cải thiện ngay:</strong> Tách riêng rác hữu cơ, phần có thể tái chế và rác nguy hại để giảm gánh nặng chôn lấp.';
+      }
+      document.getElementById('safety-alert-box').innerHTML = sub.safetyAlert + extraMethodWarning;
+
+      // Đồng bộ báo cáo
+      syncReport(grp, sub, co2Burn, co2Landfill, co2Green);
+    }
+
+    // ==================== LẬP LUẬN HỌC SINH & XUẤT BÁO CÁO ====================
+    function evaluateLearnerReasoning() {
+      const txt = (document.getElementById('learner-reasoning').value || '').toLowerCase();
+      const hasDecomp = /(phân hủy|vi sinh|oxi|ẩm|nhựa|polymer|cellulose|pin|kim loại|thời gian|năm|tháng|tuần)/.test(txt) && txt.length >= 20;
+      const hasRisk = /(đốt|khói|co|độc|chôn lấp|rỉ rác|ô nhiễm|vi nhựa|nguy hại|khí nhà kính)/.test(txt) && txt.length >= 30;
+      const hasSol = /(phân loại|tái chế|ủ|compost|xanh|giảm|thay thế|thu gom|an toàn)/.test(txt) && txt.length >= 35;
+
+      let score = 0;
+      if (hasDecomp) score++;
+      if (hasRisk) score++;
+      if (hasSol) score++;
+
+      document.getElementById('chk-decomp').innerHTML = `${hasDecomp ? '✅' : '⬜'} Giải thích lý do thời gian phân hủy dài/ngắn hoặc điều kiện môi trường`;
+      document.getElementById('chk-risk').innerHTML = `${hasRisk ? '✅' : '⬜'} Chỉ ra tác hại/khí thải/rủi ro của cách xử lý kém tối ưu`;
+      document.getElementById('chk-solution').innerHTML = `${hasSol ? '✅' : '⬜'} Nêu giải pháp Hóa học xanh hoặc hành động phân loại/giảm thiểu cụ thể`;
+
+      const badge = document.getElementById('reasoning-badge');
+      badge.textContent = `${score}/3 ý`;
+      badge.className = score === 3
+        ? 'px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold'
+        : score >= 1
+          ? 'px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold'
+          : 'px-2 py-0.5 rounded bg-slate-200 text-slate-700';
+
+      syncReport();
+    }
+
+    function fillSuggestedReasoning() {
+      const grp = WASTE_GROUPS[appState.group] || WASTE_GROUPS.organic;
+      const sub = grp.subtypes.find(s => s.id === appState.subtype) || grp.subtypes[0];
+      const box = document.getElementById('learner-reasoning');
+      box.value = `Với ${sub.name} (${grp.label}), thời gian phân hủy ước tính là ${sub.decompRange}. Nếu đốt lộ thiên hoặc vứt lẫn lộn sẽ gây ô nhiễm, phát sinh khí độc/chất gây hại và lãng phí tài nguyên. Áp dụng giải pháp Hóa học xanh (${sub.greenPrincipleTitle.toLowerCase()}) kết hợp phân loại đúng tại nguồn giúp giảm tác động môi trường và bảo vệ sức khỏe an toàn hơn.`;
+      evaluateLearnerReasoning();
+      showToast('Đã điền lập luận mẫu. Bạn có thể chỉnh sửa theo quan sát thực tế của nhóm.');
+    }
+
+    function syncReport(grpArg, subArg, co2BurnArg, co2LandfillArg, co2GreenArg) {
+      const grp = grpArg || WASTE_GROUPS[appState.group] || WASTE_GROUPS.organic;
+      const sub = subArg || grp.subtypes.find(s => s.id === appState.subtype) || grp.subtypes[0];
+
+      const co2Burn = typeof co2BurnArg === 'number' ? co2BurnArg : appState.mass * sub.co2Factors.open_burn;
+      const co2Landfill = typeof co2LandfillArg === 'number' ? co2LandfillArg : appState.mass * sub.co2Factors.landfill;
+      const co2Green = typeof co2GreenArg === 'number' ? co2GreenArg : appState.mass * sub.co2Factors.sorting_green;
+
+      const nameVal = (document.getElementById('learner-name').value || '').trim() || 'Chưa điền';
+      const schoolVal = (document.getElementById('learner-school').value || '').trim() || 'Chưa điền';
+      const reasonVal = (document.getElementById('learner-reasoning').value || '').trim();
+
+      document.getElementById('rep-name').textContent = nameVal;
+      document.getElementById('rep-school').textContent = schoolVal;
+      document.getElementById('rep-group').textContent = grp.label;
+      document.getElementById('rep-subtype').textContent = sub.name;
+      document.getElementById('rep-mass').textContent = `${appState.mass.toFixed(2)} kg`;
+      document.getElementById('rep-decomp').textContent = `${sub.decompRange} (${sub.severityLabel})`;
+
+      document.getElementById('rep-co2-burn').textContent = `${co2Burn.toFixed(2)} kg CO₂e`;
+      document.getElementById('rep-co2-landfill').textContent = `${co2Landfill.toFixed(2)} kg CO₂e`;
+      document.getElementById('rep-co2-green').textContent = `${co2Green.toFixed(2)} kg CO₂e`;
+
+      document.getElementById('rep-note-burn').textContent = sub.burnNote;
+      document.getElementById('rep-note-landfill').textContent = sub.landfillNote;
+      document.getElementById('rep-note-green').textContent = sub.greenNote;
+
+      document.getElementById('rep-green-summary').textContent =
+        `${sub.greenPrincipleTitle}: ${sub.greenPrincipleDesc} Hành động ưu tiên: ${sub.actions[0]}`;
+
+      const repReason = document.getElementById('rep-reasoning');
+      if (reasonVal) {
+        repReason.textContent = reasonVal;
+        repReason.classList.remove('italic', 'text-slate-500');
+      } else {
+        repReason.textContent = '(Chưa nhập lập luận của học sinh)';
+        repReason.classList.add('italic', 'text-slate-500');
+      }
+    }
+
+    function copyReportSummary() {
+      const grp = WASTE_GROUPS[appState.group] || WASTE_GROUPS.organic;
+      const sub = grp.subtypes.find(s => s.id === appState.subtype) || grp.subtypes[0];
+      const nameVal = (document.getElementById('learner-name').value || '').trim() || 'Học sinh / Nhóm';
+      const reasonVal = (document.getElementById('learner-reasoning').value || '').trim() || 'Chưa nhập';
+
+      const text = [
+        `ECOSORT & CARBONTRACE – BÁO CÁO PHÂN TÍCH RÁC & GIẢI PHÁP`,
+        `Người thực hiện: ${nameVal}`,
+        `Nhóm: ${grp.label} | Loại: ${sub.name} | Khối lượng: ${appState.mass.toFixed(2)} kg`,
+        `Thời gian phân hủy ước tính: ${sub.decompRange}`,
+        `CO2e ước tính: Đốt lộ thiên ${(appState.mass * sub.co2Factors.open_burn).toFixed(2)} kg | Chôn lấp ${(appState.mass * sub.co2Factors.landfill).toFixed(2)} kg | Phân loại & xử lý xanh ${(appState.mass * sub.co2Factors.sorting_green).toFixed(2)} kg`,
+        `Giải pháp Hóa học xanh: ${sub.greenPrincipleTitle} – ${sub.actions[0]}`,
+        `Lập luận: ${reasonVal}`
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Đã sao chép nội dung báo cáo vào bộ nhớ tạm!');
+    }
+  </script>
+</body>
+</html>
