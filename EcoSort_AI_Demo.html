@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Không gian học tập STEM về vật liệu, phân loại rác và bảo vệ môi trường." name="description"/>
+<title>
+   ECO SORT AI | Từ vật liệu đến hành động
+  </title>
+<style>
+/* ECO SORT AI - design system. Change colors here. */
+:root {
+    --bg: #f2f5ef;
+    --paper: #ffffff;
+    --ink: #19372c;
+    --muted: #5d7067;
+    --green: #236d51;
+    --dark: #143e30;
+    --lime: #c9edaa;
+    --line: #dce6dc;
+    --soft: #e9f2e8;
+    --warn: #8c5524;
+    --danger: #a93636;
+    --radius: 18px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--green); text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { opacity: .48; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #6d9d52; outline-offset: 3px; }
+.skip { position: absolute; top: -100px; background: white; padding: 8px; z-index: 100; }
+.skip:focus { top: 0; }
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    padding: 12px 30px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: var(--dark); font-weight: 850; letter-spacing: .055em; font-size: 19px; line-height: 1.3; }
+.brand small { display: block; color: var(--muted); font-size: 9px; font-weight: 650; letter-spacing: .13em; margin-top: 3px; }
+.logo { display: grid; place-items: center; position: relative; width: 43px; height: 43px; background: var(--green); color: white; border-radius: 13px; font-size: 26px; letter-spacing: -.1em; }
+.logo span { color: var(--lime); position: absolute; font-size: 15px; right: 3px; bottom: 0; }
+.top-actions { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+.status { color: var(--muted); font-size: 12px; background: var(--soft); padding: 5px 10px; border-radius: 30px; }
+.menu-toggle { display: none; border: 0; background: var(--soft); border-radius: 8px; padding: 8px 14px; }
+.layout { display: grid; grid-template-columns: 246px minmax(0, 1fr); max-width: 1660px; margin: auto; min-height: calc(100vh - 125px); }
+.sidebar { position: sticky; top: 76px; align-self: start; padding: 27px 17px; border-right: 1px solid var(--line); min-height: calc(100vh - 76px); }
+.eyebrow { font-size: 10px; letter-spacing: .16em; font-weight: 800; color: var(--green); margin: 0 0 9px; }
+.sidebar .eyebrow { margin: 0 9px 14px; }
+.sidebar nav { display: grid; gap: 3px; }
+.sidebar nav a { color: #40564b; display: flex; align-items: center; gap: 12px; padding: 11px 9px; border-radius: 9px; font-size: 13px; font-weight: 600; }
+.sidebar nav a span { font-size: 11px; font-weight: 800; color: #71917b; min-width: 22px; }
+.sidebar nav a:hover, .sidebar nav a.active { background: #dcebdc; color: #19553c; }
+.sidebar nav a.active { box-shadow: inset 3px 0 var(--green); }
+.side-note { background: #e5eee2; padding: 14px; border-radius: 12px; margin-top: 25px; font-size: 12px; }
+.side-note p { color: var(--muted); margin: 4px 0 0; }
+main { min-width: 0; padding: 30px clamp(18px, 3vw, 42px) 42px; }
+.view { max-width: 1260px; margin: auto; }
+.hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 8px; border-radius: 25px; padding: clamp(24px, 4vw, 48px); color: white; background: radial-gradient(ellipse at 95% 20%, #43815e, transparent 65%), var(--dark); }
+.hero h1 { font-size: clamp(30px, 4.2vw, 59px); line-height: 1.12; letter-spacing: -.055em; margin: 12px 0 16px; }
+.hero em { color: var(--lime); font-style: normal; }
+.hero p:not(.eyebrow) { max-width: 520px; color: #d6e9dc; }
+.light { color: #bce4ad; }
+.hero-art { width: 100%; max-height: 310px; }
+.actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin: 12px 0; }
+.btn { border: 1px solid #cdded1; background: white; color: var(--ink); padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.4; }
+.btn:hover:not(:disabled) { background: #e6f1e3; }
+.btn.primary { background: var(--green); color: white; border-color: var(--green); }
+.btn.primary:hover:not(:disabled) { background: #19583e; }
+.hero .primary { background: var(--lime); color: var(--dark); border-color: var(--lime); }
+.hero .primary:hover { background: #e0f6ce; }
+.btn.ghost { background: transparent; color: white; border-color: #88b89d; }
+.btn.ghost:hover { background: #386b51; }
+.btn.danger { color: var(--danger); }
+.btn.small { padding: 6px 10px; font-size: 12px; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 28px; }
+.metrics article { background: var(--paper); padding: 16px 20px; border: 1px solid var(--line); border-radius: 15px; }
+.metrics small, .metrics span { display: block; color: var(--muted); font-size: 12px; }
+.metrics strong { display: block; color: var(--green); font-size: 32px; letter-spacing: -.04em; }
+.metrics.compact { gap: 7px; margin: 12px 0; }
+.metrics.compact article { background: var(--soft); padding: 9px; }
+.metrics.compact strong { font-size: clamp(17px, 2vw, 26px); }
+.section-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+h1, h2, h3 { line-height: 1.24; letter-spacing: -.025em; }
+h2 { font-size: 21px; margin: 0 0 14px; }
+h3 { font-size: 16px; margin: 8px 0; }
+.section-title h2 { margin: 0; }
+.module-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.module-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 17px; color: var(--ink); transition: transform .15s, border-color .15s; }
+.module-card:hover { border-color: #91b8a0; transform: translateY(-3px); }
+.module-card small { display: block; color: var(--green); font-size: 9px; letter-spacing: .1em; font-weight: 800; margin-top: 12px; }
+.module-card p { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.module-icon { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 11px; background: var(--soft); color: var(--green); font-size: 24px; }
+.page-heading { margin: 0 0 22px; }
+.page-heading h1 { font-size: clamp(28px, 4vw, 42px); margin: 5px 0; }
+.page-heading p:not(.eyebrow) { color: var(--muted); margin: 8px 0; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(15px, 2.2vw, 25px); margin-bottom: 15px; min-width: 0; }
+.two-col, .three-col, .form-grid { display: grid; gap: 15px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+label { display: block; font-weight: 650; font-size: 13px; margin: 9px 0; }
+input:not([type=checkbox]):not([type=range]):not([type=file]), select, textarea { display: block; width: 100%; background: #fbfdfb; border: 1px solid #cbdad0; border-radius: 9px; padding: 9px 11px; margin: 5px 0 8px; color: var(--ink); min-width: 0; }
+textarea { resize: vertical; }
+input[type=range] { display: block; width: 100%; accent-color: var(--green); }
+input[type=checkbox] { accent-color: var(--green); width: 17px; height: 17px; flex-shrink: 0; }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-btn:focus-within { outline: 3px solid #6d9d52; }
+.preview, .visual { border-radius: 13px; background: #edf4eb; min-height: 190px; display: grid; place-items: center; overflow: hidden; margin: 10px 0 15px; padding: 12px; text-align: center; color: var(--muted); }
+.preview img { max-height: 270px; max-width: 100%; object-fit: contain; }
+.preview span { padding: 20px; }
+.visual svg, .preview svg { width: 100%; max-height: 260px; height: auto; }
+video { width: 100%; border-radius: 12px; }
+.notice, .result { border-radius: 11px; padding: 13px 15px; background: #eef5eb; border-left: 3px solid var(--green); margin: 12px 0; font-size: 13px; overflow-wrap: anywhere; }
+.notice.warn, .result.warn { background: #fff4e1; border-color: #be7e37; color: #74491d; }
+.notice.error, .result.error { background: #fff0ee; border-color: var(--danger); color: var(--danger); }
+.result h3 { margin-top: 0; }
+.hint { color: var(--muted); font-size: 12px; }
+.source-link { font-size: 12px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.library { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.library-item { border: 1px solid var(--line); border-radius: 12px; padding: 13px; }
+.library-item h3 { margin: 0 0 5px; }
+.library-item p { margin: 5px 0; font-size: 13px; color: var(--muted); }
+.big-number { font-size: clamp(25px, 3vw, 40px); font-weight: 800; color: var(--green); letter-spacing: -.04em; }
+.formula { font-family: ui-monospace, monospace; background: var(--soft); padding: 10px; border-radius: 9px; margin: 8px 0; font-size: 13px; }
+.bar-row { display: grid; grid-template-columns: minmax(75px, 130px) minmax(0,1fr) auto; align-items: center; gap: 10px; margin: 9px 0; font-size: 12px; }
+.bar-track { background: #e5ece5; height: 12px; border-radius: 20px; overflow: hidden; }
+.bar-fill { height: 100%; background: #438a65; border-radius: 20px; }
+.range-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+.factory-options, .sequence { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+.sequence { min-height: 52px; background: var(--soft); border-radius: 9px; padding: 10px; }
+.sequence span { font-size: 12px; background: white; padding: 6px 9px; border-radius: 7px; }
+.table-scroll { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-weight: 700; }
+.matrix td, .matrix th { text-align: center; min-width: 45px; }
+.matrix td.diag { background: #d7edce; font-weight: 800; }
+.matrix td.off { background: #faebd8; }
+summary { cursor: pointer; font-weight: 700; margin: 12px 0; }
+footer { text-align: center; color: var(--muted); padding: 15px; font-size: 12px; border-top: 1px solid var(--line); }
+#toast { position: fixed; bottom: 18px; right: 18px; background: var(--dark); color: white; border-radius: 12px; padding: 12px 18px; max-width: min(400px, 90vw); opacity: 0; pointer-events: none; z-index: 30; transition: opacity .2s; }
+#toast.show { opacity: 1; }
+@media (max-width: 1100px) { .module-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 850px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; position: fixed; top: 67px; left: 0; bottom: 0; width: 250px; min-height: 0; overflow: auto; z-index: 9; background: var(--bg); box-shadow: 10px 0 30px #0002; }
+    .sidebar.open { display: block; }
+    .menu-toggle { display: block; }
+    .topbar { min-height: 67px; padding: 10px 15px; }
+    .top-actions a { display: none; }
+    .two-col { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr 0.6fr; }
+}
+@media (max-width: 520px) {
+    main { padding: 16px 12px 28px; }
+    .brand { font-size: 15px; }
+    .brand small { display: none; }
+    .logo { width: 36px; height: 36px; }
+    .top-actions { gap: 0; }
+    .status { font-size: 10px; }
+    .hero { grid-template-columns: 1fr; padding: 22px; }
+    .hero-art { max-height: 160px; }
+    .metrics { gap: 6px; }
+    .metrics article { padding: 9px; }
+    .metrics strong { font-size: 24px; }
+    .metrics small, .metrics span { font-size: 10px; }
+    .module-card { padding: 12px; }
+    .form-grid, .three-col, .library { grid-template-columns: 1fr; }
+}
+@media print {
+    body { background: white; color: black; }
+    .topbar, .sidebar, footer, .no-print, #toast, .skip { display: none !important; }
+    .layout { display: block; }
+    main { padding: 0; }
+    .panel { border: none; padding: 0; }
+    #print-area { display: block; }
+    tr { break-inside: avoid; }
+}
+
+/* V3: five-category diagram, responsive; no absolute-positioned cards. */
+.waste-overview { display:grid; grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr); gap:16px; align-items:stretch; }
+.waste-overview > .panel { margin:0; }
+.waste-wheel-panel { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; min-width:0; }
+.waste-wheel-svg { display:block; width:100%; max-width:480px; height:auto; overflow:visible; }
+.waste-wheel-panel .hint { margin:12px 0 0; }
+.waste-info h2 { margin:0 0 14px; }
+.waste-list { display:grid; gap:9px; }
+.waste-row { display:grid; grid-template-columns:36px minmax(0,1fr); align-items:start; gap:12px; padding:11px 10px; border:1px solid var(--line); border-radius:12px; background:#f8fbf8; }
+.waste-number { background:var(--group-color); color:white; display:grid; place-items:center; border-radius:10px; height:36px; font-size:12px; font-weight:800; }
+.waste-row h3 { margin:0 0 3px; font-size:14px; line-height:1.35; }
+.waste-row p { color:var(--muted); margin:0; font-size:12px; line-height:1.5; }
+.submodule { margin-top:22px; scroll-margin-top:95px; }
+.submodule-title { padding-top:20px; border-top:1px solid var(--line); }
+.extra-tools { margin-top:18px; }
+.extra-tools > summary { color:var(--green); font-size:15px; }
+.contextual-card { margin-top:18px; }
+.game-top { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.game-score { text-align:right; flex-shrink:0; }
+.game-score strong { display:block; color:var(--green); font-size:25px; }
+.game-score span { font-size:12px; color:var(--muted); }
+.game-progress { background:var(--soft); height:8px; border-radius:20px; overflow:hidden; margin:14px 0; }
+#game-progress { height:100%; width:0; background:var(--green); transition:width .25s; }
+.game-items { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:16px 0 24px; }
+.game-item { min-width:0; background:#f8fbf8; border:1px solid var(--line); border-radius:12px; padding:12px 7px; color:var(--ink); display:grid; justify-items:center; gap:6px; cursor:grab; font-weight:650; font-size:13px; }
+.game-item svg { width:65px; height:65px; pointer-events:none; }
+.game-item.selected { outline:3px solid #438a65; background:#e1f0df; }
+.game-item.done { opacity:.5; cursor:default; }
+.game-bins { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.game-bin { background:white; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:12px 5px; display:grid; justify-items:center; gap:5px; min-width:0; font-size:12px; font-weight:700; }
+.game-bin svg { width:74px; height:86px; pointer-events:none; }
+.game-bin.over,.game-bin:hover { background:#eaf4e9; border-color:var(--green); }
+@media(max-width:1150px) { .waste-overview { grid-template-columns:1fr; } }
+@media(max-width:600px) { .game-items,.game-bins { grid-template-columns:repeat(2,minmax(0,1fr)); } .game-top { align-items:flex-start; } .game-score strong { font-size:20px; } .waste-wheel-panel { padding:10px; } }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">
+   Đến nội dung
+  </a>
+<header class="topbar">
+<a class="brand" href="#home">
+<span class="logo">
+     E
+     <span>
+      ↻
+     </span>
+</span>
+<span>
+     ECO SORT AI
+     <small>
+      STEM • MÔI TRƯỜNG • CÔNG NGHỆ
+     </small>
+</span>
+</a>
+<button aria-expanded="false" aria-label="Mở điều hướng" class="menu-toggle" id="menu-toggle">
+    ☰
+   </button>
+<div class="top-actions">
+<span class="status" id="model-status">
+     ● Chưa nạp AI
+    </span>
+<a href="#sources">
+     Nguồn khoa học
+    </a>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<p class="eyebrow">
+     KHÔNG GIAN HỌC TẬP
+    </p>
+<nav aria-label="Các module"><a href="#home"><span>00</span>Trang chủ</a><a href="#scan"><span>01</span>Nhận diện &amp; phân loại</a><a href="#decomp"><span>02</span>Tác động môi trường</a><a href="#solutions"><span>03</span>Giải pháp xanh</a><a href="#game"><span>04</span>Thử thách xanh</a><a href="#sources"><span>↗</span>Thư viện nguồn</a></nav>
+<div class="side-note">
+<strong>
+      Học từ dữ liệu thật
+     </strong>
+<p>
+      Mô phỏng có giới hạn. AI cần xác nhận. Không xử lý vật nguy hại bằng tay.
+     </p>
+</div>
+</aside>
+<main id="main" tabindex="-1">
+<!-- 00. TRANG CHU -->
+<section class="view" id="home">
+<div class="hero">
+<div class="hero-copy">
+<p class="eyebrow light">
+        KHÔNG GIAN STEM TƯƠNG TÁC
+       </p>
+<h1>
+        Hiểu từng loại rác.
+        <br/>
+<em>
+         Thay đổi cả môi trường.
+        </em>
+</h1>
+<p>Nhận diện chất thải, khám phá khoa học vật liệu, tìm hiểu tác động môi trường và hành động xanh qua trò chơi STEM.</p>
+<div class="actions">
+<a class="btn primary" href="#scan">
+         Bắt đầu khám phá →
+        </a>
+<a class="btn ghost" href="#game">Thử thách xanh</a>
+</div>
+</div>
+<svg aria-label="Minh họa vòng tuần hoàn vật liệu" class="hero-art" role="img" viewbox="0 0 310 280">
+<circle cx="155" cy="140" fill="none" r="106" stroke="#a9e1b2" stroke-opacity=".28" stroke-width="1">
+</circle>
+<circle cx="155" cy="140" fill="#d9f2cc" fill-opacity=".12" r="78">
+</circle>
+<path d="M155 38 A102 102 0 0 1 253 113 M246 99 l9 17 8-18 M253 165 A102 102 0 0 1 162 242 M176 234 l-17 9 18 8 M111 231 A102 102 0 0 1 56 141 M49 157 l7-19 10 17 M66 99 A102 102 0 0 1 126 43 M112 43 l17-4 -10 15" fill="none" stroke="#bceba7" stroke-linecap="round" stroke-width="3">
+</path>
+<path d="M155 195 Q145 123 208 79 Q215 159 155 195 M155 195 Q171 129 103 105 Q90 170 155 195" fill="#9edb9b">
+</path>
+<path d="M155 214 V150 M155 181 L185 119 M155 178 L123 139" fill="none" stroke="#164b39" stroke-linecap="round" stroke-width="4">
+</path>
+<g fill="#e9f7d9" font-size="11" font-weight="700" text-anchor="middle">
+<text x="155" y="25">
+         NHẬN DIỆN
+        </text>
+<text x="270" y="145">
+         HIỂU
+        </text>
+<text x="155" y="270">
+         THỰC NGHIỆM
+        </text>
+<text x="38" y="145">
+         ĐỔI MỚI
+        </text>
+</g>
+</svg>
+</div>
+<div class="metrics">
+<article>
+<small>
+        Không gian học tập
+       </small>
+<strong>04</strong>
+<span>
+        module liên kết
+       </span>
+</article>
+<article>
+<small>
+        Thư viện vật liệu
+       </small>
+<strong id="material-count">
+        —
+       </strong>
+<span>
+        hồ sơ khoa học
+       </span>
+</article>
+<article>
+<small>
+        Nhật ký khảo sát
+       </small>
+<strong id="home-count">
+        0
+       </strong>
+<span>
+        bản ghi của bạn
+       </span>
+</article>
+</div>
+
+
+<div class="section-title"><div><p class="eyebrow">KHÁM PHÁ THEO CHỦ ĐỀ</p><h2>5 nhóm rác trong trường học</h2></div></div>
+<div class="waste-overview"><article class="panel waste-wheel-panel"><svg aria-labelledby="wheel-title wheel-desc" class="waste-wheel-svg" role="img" viewbox="0 0 440 440"><title id="wheel-title">Năm nhóm vật liệu học tập</title><desc id="wheel-desc">Năm phân đoạn bằng nhau để minh họa nhóm, không biểu thị tỷ lệ rác.</desc><circle cx="220" cy="220" fill="#f4f8f3" r="202"></circle><circle cx="220" cy="220" fill="none" r="198" stroke="#d6e5da" stroke-dasharray="3 6"></circle><path d="M116.55 66.63 A185 185 0 0 1 323.45 66.63 L278.16 133.78 A104 104 0 0 0 161.84 133.78 Z" fill="#438b5a"></path><text fill="white" font-size="27" font-weight="800" text-anchor="middle" x="220.00" y="74.00">01</text><text fill="white" font-size="11" font-weight="600" text-anchor="middle" x="220.00" y="93.00">Thực phẩm</text><path d="M333.90 74.22 A185 185 0 0 1 397.83 270.99 L319.97 248.67 A104 104 0 0 0 284.03 138.05 Z" fill="#397e9b"></path><text fill="white" font-size="27" font-weight="800" text-anchor="middle" x="356.95" y="173.50">02</text><text fill="white" font-size="11" font-weight="600" text-anchor="middle" x="356.95" y="192.50">Nhựa</text><path d="M393.84 283.27 A185 185 0 0 1 226.46 404.89 L223.63 323.94 A104 104 0 0 0 317.73 255.57 Z" fill="#aa7944"></path><text fill="white" font-size="27" font-weight="800" text-anchor="middle" x="304.64" y="334.50">03</text><text fill="white" font-size="11" font-weight="600" text-anchor="middle" x="304.64" y="353.50">Giấy / carton</text><path d="M213.54 404.89 A185 185 0 0 1 46.16 283.27 L122.27 255.57 A104 104 0 0 0 216.37 323.94 Z" fill="#697f8d"></path><text fill="white" font-size="27" font-weight="800" text-anchor="middle" x="135.36" y="334.50">04</text><text fill="white" font-size="11" font-weight="600" text-anchor="middle" x="135.36" y="353.50">Kim loại / kính</text><path d="M42.17 270.99 A185 185 0 0 1 106.10 74.22 L155.97 138.05 A104 104 0 0 0 120.03 248.67 Z" fill="#a55c58"></path><text fill="white" font-size="27" font-weight="800" text-anchor="middle" x="83.05" y="173.50">05</text><text fill="white" font-size="11" font-weight="600" text-anchor="middle" x="83.05" y="192.50">Nguy hại</text><circle cx="220" cy="220" fill="#183f31" r="91"></circle><text fill="#c9edaa" font-size="11" font-weight="700" letter-spacing="2" text-anchor="middle" x="220" y="194">ECO SORT AI</text><text fill="white" font-size="27" font-weight="800" text-anchor="middle" x="220" y="231">5 NHÓM</text><text fill="#d6e9dc" font-size="12" text-anchor="middle" x="220" y="252">VẬT LIỆU HỌC TẬP</text></svg><p class="hint">Các phần bằng nhau chỉ minh họa nhóm, không biểu thị tỷ lệ khảo sát.</p></article><article class="panel waste-info"><p class="eyebrow">KHOA HỌC VẬT LIỆU</p><h2>Nhận biết để hành động đúng</h2><div class="waste-list"><div class="waste-row"><span class="waste-number" style="--group-color:#438b5a">01</span><div><h3>Chất thải thực phẩm</h3><p>Vỏ rau củ, trái cây, cơm và thức ăn thừa. Tách riêng để giảm ô nhiễm và tận dụng hữu cơ khi phù hợp.</p></div></div><div class="waste-row"><span class="waste-number" style="--group-color:#397e9b">02</span><div><h3>Rác nhựa</h3><p>Chai, ly, túi nylon và hộp nhựa. Cần xác nhận vật liệu, tình trạng và điều kiện tiếp nhận.</p></div></div><div class="waste-row"><span class="waste-number" style="--group-color:#aa7944">03</span><div><h3>Giấy và Bìa carton</h3><p>Giấy, sách báo, bìa carton. Giữ sạch và khô để nâng cao khả năng thu hồi sợi.</p></div></div><div class="waste-row"><span class="waste-number" style="--group-color:#697f8d">04</span><div><h3>Kim loại và Thủy tinh</h3><p>Lon, chai lọ thủy tinh; phân loại an toàn và chuyển giao theo điều kiện thu gom.</p></div></div><div class="waste-row"><span class="waste-number" style="--group-color:#a55c58">05</span><div><h3>Rác thải nguy hại &amp; Rác khó tái chế khác</h3><p>Pin, bóng đèn và rác khó thu hồi. Rác nguy hại cần luồng thu gom chuyên biệt, không bỏ lẫn.</p></div></div></div></article></div><p class="notice">5 nhóm trên phục vụ học tập; phân loại tại nguồn theo 3 nhóm chất thải sinh hoạt và hướng dẫn thu gom tại địa phương. Rác nguy hại cần thu gom riêng. <a href="#sources">Xem nguồn khoa học →</a></p></section>
+<!-- 01. NHAN DIEN -->
+<section class="view" hidden="" id="scan">
+<div class="page-heading">
+<p class="eyebrow">01 / ECOSCAN</p>
+<h1>Nhận diện &amp; phân loại</h1>
+<p>Nhận diện vật dụng bằng AI, xác nhận phân loại và khám phá đặc điểm khoa học.</p>
+</div>
+<div class="two-col">
+<article class="panel">
+<h2>
+        Ảnh đầu vào
+       </h2>
+<div class="actions">
+<label class="btn primary file-btn">
+         Tải ảnh
+         <input accept="image/*" id="scan-file" type="file"/>
+</label>
+<button class="btn" id="camera-start">
+         Camera
+        </button>
+<button class="btn" hidden="" id="camera-shot">
+         Chụp ảnh
+        </button>
+<button class="btn" hidden="" id="camera-stop">
+         Dừng camera
+        </button>
+</div>
+<div class="preview" id="scan-preview">
+<span>
+         Chọn ảnh của một vật dụng hoặc chọn mẫu bên dưới.
+        </span>
+</div>
+<video autoplay="" hidden="" id="camera-video" muted="" playsinline="">
+</video>
+<label for="scan-sample">
+        Mẫu học tập (không phải dự đoán AI)
+       </label>
+<select id="scan-sample">
+</select>
+<p class="hint">
+        Ảnh được xử lý trên thiết bị. Không lưu ảnh vào nhật ký.
+       </p>
+</article>
+<article class="panel">
+<h2>
+        Kết nối mô hình AI
+       </h2>
+<label for="model-url">
+        Thư mục mô hình Teachable Machine (URL hoặc ./model/)
+       </label>
+<input id="model-url" placeholder="https://teachablemachine.withgoogle.com/models/.../" value="./model/"/>
+<div class="actions">
+<button class="btn primary" id="load-model">
+         Nạp mô hình
+        </button>
+<button class="btn" disabled="" id="predict">
+         Nhận diện ảnh
+        </button>
+</div>
+<label for="threshold">
+        Ngưỡng chấp nhận dự đoán (%)
+       </label>
+<input id="threshold" max="100" min="0" type="number" value="75"/>
+<p class="notice" id="ai-message" role="status">
+        Chưa có mô hình. Có thể dùng mẫu hoặc xác nhận thủ công.
+       </p>
+<div id="prediction-list">
+</div>
+<p class="hint">
+        Điểm dự đoán không phải độ chính xác đo trên tập kiểm thử. AI có thể sai hoặc gặp vật ngoài tập nhãn.
+       </p>
+</article>
+</div>
+<article class="panel">
+<h2>
+       Xác nhận và ra quyết định
+      </h2>
+<div class="form-grid">
+<label>
+        Vật dụng
+        <select id="scan-item">
+</select>
+</label>
+<label>
+        Ký hiệu vật liệu (nếu quan sát được)
+        <select id="scan-polymer">
+<option value="unknown">
+          Chưa xác định
+         </option>
+<option>
+          PET
+         </option>
+<option>
+          HDPE
+         </option>
+<option>
+          LDPE
+         </option>
+<option>
+          PP
+         </option>
+<option>
+          PS
+         </option>
+<option>
+          Khác
+         </option>
+</select>
+</label>
+<label>
+        Tình trạng
+        <select id="scan-condition">
+<option value="unknown">
+          Chưa rõ
+         </option>
+<option value="clean">
+          Sạch, phù hợp thu hồi
+         </option>
+<option value="dirty">
+          Bẩn / dính cặn
+         </option>
+</select>
+</label>
+<label>
+        Đơn vị thu gom tiếp nhận?
+        <select id="scan-accept">
+<option value="unknown">
+          Chưa kiểm tra
+         </option>
+<option value="yes">
+          Có
+         </option>
+<option value="no">
+          Không
+         </option>
+</select>
+</label>
+</div>
+<label class="check">
+<input id="scan-confirm" type="checkbox"/>
+       Tôi đã kiểm tra vật dụng và xác nhận thông tin trên.
+      </label>
+<div class="result" id="scan-result">
+</div>
+<div class="actions">
+<button class="btn primary" disabled="" id="scan-save">
+        Lưu kết quả xác nhận
+       </button>
+<button class="btn" id="scan-material">
+        Khám phá vật liệu →
+       </button>
+<button class="btn" disabled="" id="scan-impact">Tìm hiểu tác động →</button><button class="btn" disabled="" id="scan-solution">Xem giải pháp →</button></div>
+</article>
+<section class="submodule" id="materials"><h2 class="submodule-title">Khám phá cấu tạo và tính chất vật liệu</h2>
+
+<div class="two-col">
+<article class="panel">
+<label for="material-select">
+        Chọn vật liệu
+       </label>
+<select id="material-select">
+</select>
+<div class="visual" id="material-model">
+</div>
+<div class="actions" id="material-controls">
+</div>
+<p class="hint">
+        Sơ đồ 2D giản lược, không theo tỷ lệ và không thay thế mô hình phân tử chính xác.
+       </p>
+</article>
+<article class="panel" id="material-detail">
+</article>
+</div>
+<article class="panel">
+<h2>
+       Thư viện vật dụng
+      </h2>
+<div class="library" id="material-library">
+</div>
+</article>
+</section><details class="panel extra-tools" id="extra-ailab"><summary>Mở rộng: kiểm chứng mô hình AI</summary><section class="submodule" id="ailab">
+
+<div class="two-col">
+<article class="panel">
+<h2>
+        Thêm một lần kiểm thử
+       </h2>
+<label>
+        Nhãn thực tế (đã xác minh)
+        <select id="test-actual">
+</select>
+</label>
+<label>
+        Nhãn AI dự đoán
+        <select id="test-predicted">
+</select>
+</label>
+<label>
+        Điều kiện ảnh
+        <select id="test-condition">
+<option>
+          Ánh sáng tốt
+         </option>
+<option>
+          Ảnh tối
+         </option>
+<option>
+          Nền phức tạp
+         </option>
+<option>
+          Góc chụp khác
+         </option>
+<option>
+          Che khuất
+         </option>
+<option>
+          Vật ngoài tập nhãn
+         </option>
+</select>
+</label>
+<label class="check">
+<input id="test-independent" type="checkbox"/>
+        Ảnh độc lập với tập huấn luyện, nhãn đã kiểm tra.
+       </label>
+<div class="actions">
+<button class="btn primary" id="test-add">
+         Ghi kết quả thật
+        </button>
+<button class="btn" id="test-from-scan">
+         Dùng dự đoán gần nhất
+        </button>
+</div>
+<p class="hint">
+        Có thể ghi nhận thủ công từ mô hình đã chạy. Không nhập số liệu giả dưới nhãn kết quả thật.
+       </p>
+</article>
+<article class="panel">
+<h2>
+        Thực nghiệm minh họa
+       </h2>
+<p>
+        Chọn dữ liệu giả lập để học cách đọc ma trận nhầm lẫn, không dùng để báo cáo độ chính xác của ECO SORT AI.
+       </p>
+<div class="actions">
+<button class="btn" id="test-demo">
+         Xem dữ liệu minh họa
+        </button>
+<button class="btn primary" id="test-real">
+         Kết quả kiểm thử của nhóm
+        </button>
+</div>
+<div class="metrics compact" id="test-metrics">
+</div>
+<p class="notice" id="test-label">
+</p>
+</article>
+</div>
+<article class="panel">
+<h2>
+       Ma trận nhầm lẫn
+      </h2>
+<div class="table-scroll" id="confusion">
+</div>
+<div class="table-scroll" id="test-class-metrics">
+</div>
+<p class="hint">
+       Hàng = nhãn thực tế; cột = dự đoán. Ô đường chéo là dự đoán đúng. Dự đoán từ chối cũng được tính vào mẫu kiểm thử.
+      </p>
+</article>
+</section></details></section>
+<!-- 02. KHOA HOC VAT LIEU -->
+
+<!-- 03. PHAN HUY -->
+<section class="view" hidden="" id="decomp">
+<div class="page-heading">
+<p class="eyebrow">02 / ECOIMPACT</p>
+<h1>Tác động môi trường</h1>
+<p>Khám phá tác hại của vật liệu, quá trình biến đổi và tác động đến đất, nước, không khí.</p>
+<article class="panel contextual-card"><p class="eyebrow">TÁC HẠI CỦA VẬT DỤNG ĐANG CHỌN</p><div id="impact-profile"></div><button class="btn" id="impact-solution">Khám phá giải pháp →</button></article><h2>Phòng lab phân hủy</h2></div>
+<div class="two-col">
+<article class="panel">
+<h2>
+        Thiết lập thí nghiệm
+       </h2>
+<label>
+        Vật dụng
+        <select id="decomp-item">
+</select>
+</label>
+<label>
+        Môi trường
+        <select id="decomp-env">
+<option value="soil">
+          Đất
+         </option>
+<option value="sea">
+          Môi trường biển
+         </option>
+<option value="landfill">
+          Chôn lấp thiếu oxy
+         </option>
+<option value="compost">
+          Ủ compost
+         </option>
+</select>
+</label>
+<div class="form-grid">
+<label>
+         Độ ẩm
+         <select id="decomp-moisture">
+<option value="balanced">
+           Vừa phải
+          </option>
+<option value="dry">
+           Khô
+          </option>
+<option value="wet">
+           Quá ẩm
+          </option>
+</select>
+</label>
+<label>
+         Thông khí
+         <select id="decomp-air">
+<option value="yes">
+           Thông thoáng
+          </option>
+<option value="no">
+           Thiếu oxy
+          </option>
+</select>
+</label>
+<label>
+         Ánh sáng
+         <select id="decomp-light">
+<option value="high">
+           Có ánh sáng
+          </option>
+<option value="low">
+           Ít ánh sáng
+          </option>
+</select>
+</label>
+<label>
+         Kích thước
+         <select id="decomp-size">
+<option value="whole">
+           Nguyên vẹn
+          </option>
+<option value="small">
+           Chia nhỏ (mô phỏng)
+          </option>
+</select>
+</label>
+</div>
+<label>
+        Giả thuyết của em
+        <textarea id="decomp-hypothesis" placeholder="Em dự đoán điều kiện nào làm thay đổi quá trình?" rows="2"></textarea>
+</label>
+<button class="btn primary" id="decomp-save">
+        Lưu lần thực nghiệm
+       </button>
+</article>
+<article class="panel">
+<div class="visual" id="decomp-art">
+</div>
+<label for="decomp-stage">
+        Giai đoạn quan sát:
+        <strong id="stage-label">
+         Ban đầu
+        </strong>
+</label>
+<input id="decomp-stage" max="3" min="0" step="1" type="range" value="0"/>
+<div class="range-labels">
+<span>
+         Ban đầu
+        </span>
+<span>
+         Biến đổi
+        </span>
+<span>
+         Tiếp diễn
+        </span>
+<span>
+         Dài hạn
+        </span>
+</div>
+<div id="decomp-result">
+</div>
+</article>
+</div>
+<article class="panel">
+<h2>
+       Mốc thời gian tham khảo
+      </h2>
+<div id="timeline">
+</div>
+<p class="hint">
+       Các mốc NOAA mô tả ví dụ rác thải biển; không phải đồng hồ đếm ngược phân hủy. Mô phỏng giai đoạn không dự báo số ngày.
+      </p>
+</article>
+<section class="submodule" id="carbon"><h2 class="submodule-title">Ô nhiễm và dấu chân carbon</h2>
+
+<div class="two-col">
+<article class="panel">
+<h2>
+        Quy đổi methane
+       </h2>
+<label>
+        Khối lượng CH₄ (kg)
+        <input id="methane" max="100000" min="0" step="0.1" type="number" value="1"/>
+</label>
+<div class="big-number" id="methane-result">
+        28 kg CO₂e
+       </div>
+<div class="formula">
+        CO₂e = khối lượng CH₄ × 28
+       </div>
+<p class="hint">
+        GWP100 = 28 theo IPCC AR5 (bảng 8.7, trường hợp không tính phản hồi khí hậu–carbon). Không phải lượng CH₄ sinh ra từ rác.
+       </p>
+<div id="methane-bars">
+</div>
+<a class="source-link" href="#sources">
+        Xem nguồn IPCC
+       </a>
+</article>
+<article class="panel">
+<h2>
+        Đường lan truyền ô nhiễm
+       </h2>
+<div class="visual" id="pollution-art">
+</div>
+<label>
+        Khám phá tác động
+        <select id="pollution-select">
+<option value="gas">
+          Khí nhà kính
+         </option>
+<option value="water">
+          Nước rỉ rác
+         </option>
+<option value="plastic">
+          Vi nhựa
+         </option>
+<option value="hazard">
+          Chất nguy hại
+         </option>
+</select>
+</label>
+<p class="notice" id="pollution-note">
+</p>
+</article>
+</div>
+<article class="panel">
+<h2>
+       So sánh hai kịch bản xử lý
+      </h2>
+<label>
+       Khối lượng phát sinh (kg)
+       <input id="carbon-mass" max="100000" min="0" step="0.1" type="number" value="10"/>
+</label>
+<label>
+       Tỷ lệ chuyển khỏi chôn lấp – hiện trạng (%)
+       <input id="carbon-a" max="100" min="0" type="range" value="20"/>
+<output id="carbon-a-label">
+</output>
+</label>
+<label>
+       Tỷ lệ chuyển khỏi chôn lấp – đề xuất (%)
+       <input id="carbon-b" max="100" min="0" type="range" value="70"/>
+<output id="carbon-b-label">
+</output>
+</label>
+<div id="carbon-flow">
+</div>
+<p class="hint">
+       Kịch bản giản lược hai dòng: chôn lấp và chuyển giao thu hồi/xử lý phù hợp. Đây là khối lượng giả định, không phải hiệu quả thu hồi đo được.
+      </p>
+<details>
+<summary>
+        Tính CO₂e nâng cao với hệ số có nguồn
+       </summary>
+<div class="form-grid">
+<label>
+         Hệ số chôn lấp (kg CO₂e/kg)
+         <input id="ef-land" placeholder="Chưa có" step="any" type="number"/>
+</label>
+<label>
+         Hệ số phương án thay thế (kg CO₂e/kg)
+         <input id="ef-alt" placeholder="Chưa có" step="any" type="number"/>
+</label>
+</div>
+<label>
+        Nguồn, vật liệu, phiên bản và ranh giới tính
+        <textarea id="ef-source" placeholder="Chỉ dùng hệ số tương thích; ghi rõ loại vật liệu và phương thức xử lý." rows="2"></textarea>
+</label>
+<div class="notice" id="carbon-result">
+</div>
+<p class="hint">
+        Không dùng hệ số đốt công nghiệp thay cho đốt lộ thiên. Hệ số do người dùng nhập chưa được hệ thống kiểm chứng.
+       </p>
+</details>
+<button class="btn primary" id="carbon-save">
+       Lưu kịch bản
+      </button>
+</article>
+</section></section>
+<!-- 04. CARBON -->
+
+<!-- 05. GIAI PHAP XANH -->
+<section class="view" hidden="" id="solutions">
+<div class="page-heading">
+<p class="eyebrow">03 / ECOSOLUTION</p>
+<h1>Giải pháp xanh</h1>
+<p>Lựa chọn giải pháp dựa trên loại rác đã xác nhận và thực hành thiết kế xanh.</p>
+</div><article class="panel contextual-card" id="solution-advice"><p class="eyebrow">GỢI Ý THEO KẾT QUẢ NHẬN DIỆN</p><h2>Trợ lý giải pháp xanh</h2><p class="hint">Sử dụng vật dụng đã xác nhận từ EcoScan hoặc chọn thủ công. Khuyến nghị từ cơ sở dữ liệu khoa học và quy tắc an toàn; không phải chatbot AI tạo sinh.</p><label>Vật dụng <select id="solution-item"></select></label><div class="result" id="solution-context"></div><p class="hint">Không tự xử lý vật nguy hại; thực hiện theo hướng dẫn của người phụ trách và đơn vị thu gom.</p></article>
+<div class="two-col">
+<article class="panel">
+<h2>
+        Compost Lab
+       </h2>
+<div class="visual" id="compost-art">
+</div>
+<label>
+        Tỷ lệ nâu : xanh theo thể tích
+        <output id="compost-ratio-label">
+</output>
+<input id="compost-ratio" max="5" min="1" type="range" value="2"/>
+</label>
+<label>
+        Độ ẩm
+        <select id="compost-moisture">
+<option value="balanced">
+          Vừa phải
+         </option>
+<option value="dry">
+          Quá khô
+         </option>
+<option value="wet">
+          Quá ướt
+         </option>
+</select>
+</label>
+<label class="check">
+<input checked="" id="compost-air" type="checkbox"/>
+        Thông khí và đảo trộn
+       </label>
+<label class="check">
+<input checked="" id="compost-safe" type="checkbox"/>
+        Chỉ dùng nguyên liệu phù hợp, có người phụ trách
+       </label>
+<div class="notice" id="compost-result">
+</div>
+<button class="btn primary" id="compost-save">
+        Lưu thiết kế
+       </button>
+<p class="hint">
+        Tham khảo EPA Composting at Home. Không ủ thịt, cá, sữa, dầu mỡ trong đống ủ sân vườn thông thường.
+       </p>
+</article>
+<article class="panel">
+<h2>
+        Nhà máy tái chế ảo
+       </h2>
+<label>
+        Chọn dây chuyền
+        <select id="factory-type">
+<option value="plastic">
+          Nhựa
+         </option>
+<option value="paper">
+          Giấy
+         </option>
+<option value="metal">
+          Kim loại
+         </option>
+</select>
+</label>
+<p>
+        Chọn các công đoạn theo thứ tự phù hợp.
+       </p>
+<div class="factory-options" id="factory-options">
+</div>
+<div class="sequence" id="factory-order">
+</div>
+<div class="actions">
+<button class="btn primary" id="factory-check">
+         Kiểm tra
+        </button>
+<button class="btn" id="factory-reset">
+         Làm lại
+        </button>
+</div>
+<p class="notice" id="factory-result" role="status">
+        Chưa hoàn thành.
+       </p>
+<p class="hint">
+        Quy trình công nghiệp giản lược; không phải hướng dẫn tự vận hành máy móc.
+       </p>
+</article>
+</div>
+<article class="panel">
+<h2>
+       Thử thách thiết kế giải pháp
+      </h2>
+<p>
+       Căn tin trường phát sinh nhiều ly dùng một lần. Hãy thiết kế phương án giảm rác, cân nhắc vệ sinh, chi phí và tính thuận tiện.
+      </p>
+<div class="form-grid">
+<label>
+        Phương án
+        <textarea id="design-plan" rows="3"></textarea>
+</label>
+<label>
+        Tiêu chí kiểm thử
+        <textarea id="design-test" placeholder="Ví dụ: số ly dùng một lần mỗi ngày" rows="3"></textarea>
+</label>
+</div>
+<button class="btn primary" id="design-save">
+       Lưu giải pháp
+      </button>
+</article>
+<details class="panel extra-tools" id="extra-school"><summary>Mở rộng: khảo sát trường học xanh</summary><section class="submodule" id="school">
+
+<div class="two-col">
+<article class="panel">
+<h2>
+        Nhật ký khảo sát
+       </h2>
+<div class="form-grid">
+<label>
+         Ngày
+         <input id="school-date" type="date"/>
+</label>
+<label>
+         Khu vực
+         <select id="school-area">
+<option>
+           Căn tin
+          </option>
+<option>
+           Lớp học
+          </option>
+<option>
+           Sân trường
+          </option>
+<option>
+           Hành lang
+          </option>
+<option>
+           Điểm tập kết
+          </option>
+</select>
+</label>
+<label>
+         Nhóm vật liệu
+         <select id="school-group">
+</select>
+</label>
+<label>
+         Khối lượng (kg)
+         <input id="school-mass" min="0" step="0.01" type="number" value="1"/>
+</label>
+<label>
+         Số vật dụng khảo sát
+         <input id="school-total" min="1" step="1" type="number" value="10"/>
+</label>
+<label>
+         Số bỏ đúng nhóm
+         <input id="school-correct" min="0" step="1" type="number" value="8"/>
+</label>
+</div>
+<label>
+        Ghi chú
+        <textarea id="school-note" rows="2"></textarea>
+</label>
+<div class="actions">
+<button class="btn primary" id="school-add">
+         Thêm dữ liệu khảo sát
+        </button>
+<button class="btn" id="school-csv">
+         Xuất CSV
+        </button>
+</div>
+<p class="hint">
+        Học sinh không mở túi rác lạ hay tiếp xúc vật sắc nhọn, pin rò rỉ, hóa chất. Chỉ khảo sát an toàn dưới hướng dẫn.
+       </p>
+</article>
+<article class="panel">
+<div class="section-title">
+<h2>
+         Thống kê
+        </h2>
+<button class="btn small" id="school-demo">
+         Xem minh họa
+        </button>
+</div>
+<div class="metrics compact" id="school-metrics">
+</div>
+<div id="school-chart">
+</div>
+<div id="school-trend">
+</div>
+</article>
+</div>
+<article class="panel">
+<h2>
+       Dữ liệu khảo sát
+      </h2>
+<div class="table-scroll" id="school-table">
+</div>
+</article>
+<article class="panel">
+<h2>
+       Thiết kế điểm phân loại
+      </h2>
+<div class="form-grid">
+<label>
+        Khu vực bố trí
+        <select id="bin-area">
+<option>
+          Căn tin
+         </option>
+<option>
+          Lớp học
+         </option>
+<option>
+          Sân trường
+         </option>
+<option>
+          Hành lang
+         </option>
+</select>
+</label>
+<label>
+        Số thùng tái chế
+        <input id="bin-recycle" max="100" min="0" type="number" value="1"/>
+</label>
+<label>
+        Số thùng thực phẩm
+        <input id="bin-food" max="100" min="0" type="number" value="1"/>
+</label>
+<label>
+        Số thùng rác khác
+        <input id="bin-other" max="100" min="0" type="number" value="1"/>
+</label>
+<label>
+        Chi phí mỗi thùng (đồng)
+        <input id="bin-cost" min="0" step="1000" type="number" value="150000"/>
+</label>
+</div>
+<div class="result" id="bin-result">
+</div>
+<button class="btn primary" id="bin-save">
+       Lưu phương án bố trí
+      </button>
+</article>
+</section></details><details class="panel extra-tools" id="extra-report"><summary>Mở rộng: hồ sơ nghiên cứu STEM</summary><section class="submodule" id="report">
+
+<article class="panel no-print">
+<div class="form-grid">
+<label>
+        Tên nhóm
+        <input id="report-name" placeholder="Nhóm Xanh"/>
+</label>
+<label>
+        Chủ đề
+        <input id="report-topic" placeholder="Phân loại rác tại căn tin"/>
+</label>
+</div>
+<label>
+       Giả thuyết
+       <textarea id="report-hypothesis" rows="2"></textarea>
+</label>
+<div class="three-col">
+<label>
+        Claim – Nhận định
+        <textarea id="report-claim" rows="4"></textarea>
+</label>
+<label>
+        Evidence – Minh chứng
+        <textarea id="report-evidence" rows="4"></textarea>
+</label>
+<label>
+        Reasoning – Lập luận
+        <textarea id="report-reason" rows="4"></textarea>
+</label>
+</div>
+<label>
+       Hạn chế và cải tiến
+       <textarea id="report-limit" rows="3"></textarea>
+</label>
+<p class="notice" id="cer-result">
+       Cần điền cả ba thành phần CER.
+      </p>
+<div class="actions">
+<button class="btn primary" id="report-save">
+        Lưu hồ sơ
+       </button>
+<button class="btn" id="report-print">
+        In / Lưu PDF
+       </button>
+<button class="btn" id="report-json">
+        Xuất JSON
+       </button>
+<button class="btn danger" id="data-reset">
+        Xóa dữ liệu phiên
+       </button>
+</div>
+<label class="check">
+<input id="persist" type="checkbox"/>
+       Lưu nhật ký và hồ sơ trên trình duyệt này (không lưu ảnh).
+      </label>
+<p class="hint">
+       Mặc định chỉ lưu trong phiên trang. Không nhập họ tên hoặc dữ liệu cá nhân không cần thiết.
+      </p>
+</article>
+<article class="panel" id="print-area">
+<h2>
+       ECO SORT AI · Hồ sơ nghiên cứu
+      </h2>
+<div id="report-preview">
+</div>
+<h3>
+       Minh chứng đã lưu
+      </h3>
+<div id="report-records">
+</div>
+<h3>
+       Nguồn khoa học tham khảo
+      </h3>
+<div id="report-sources">
+</div>
+</article>
+</section></details></section>
+<!-- 06. KIEM CHUNG AI -->
+
+<!-- 07. TRUONG HOC XANH -->
+
+<!-- 08. BAO CAO -->
+
+<!-- THU VIEN NGUON -->
+<section class="view" hidden="" id="game"><div class="page-heading"><p class="eyebrow">04 / ECOPLAY</p><h1>Thử thách xanh</h1><p>Chọn hoặc kéo thả hình vật dụng vào đúng điểm thu gom. Nhận phản hồi khoa học sau mỗi lượt.</p></div><article class="panel"><div class="game-top"><div><p class="eyebrow">SORT CHALLENGE</p><h2>Phân loại rác đúng nguồn</h2></div><div class="game-score"><strong id="game-score">0 / 80</strong><span id="game-mistakes">0 lần chưa đúng</span></div></div><p class="hint">Giả định nơi thu gom nhận chai nhựa, giấy, lon và thủy tinh sạch. Rác nguy hại có điểm riêng, không phải nhóm pháp lý thứ tư. Chọn hình rồi chọn thùng trên điện thoại hoặc bàn phím.</p><div class="game-progress"><div id="game-progress"></div></div><div class="game-items" id="game-items"></div><div class="game-bins" id="game-bins"></div><div aria-live="polite" class="notice" id="game-feedback">Chọn một vật dụng để bắt đầu.</div><button class="btn" id="game-reset">Chơi lại</button></article></section><section class="view" hidden="" id="sources">
+<div class="page-heading">
+<p class="eyebrow">
+       LIÊM CHÍNH KHOA HỌC
+      </p>
+<h1>
+       Thư viện nguồn
+      </h1>
+<p>
+       Đọc dữ liệu trong đúng bối cảnh. Các mô hình của website chỉ phục vụ giáo dục.
+      </p>
+</div>
+<article class="panel">
+<div class="library" id="source-list">
+</div>
+<p class="notice">
+       Căn cứ pháp lý và quy định thu gom tại địa phương cần kiểm tra hiệu lực trước khi áp dụng. Các nguồn được hệ thống hóa từ tài liệu của nhóm; không phải mọi con số trong tài liệu đã được xác minh độc lập.
+      </p>
+</article>
+</section>
+</main>
+</div>
+<footer>
+   ECO SORT AI · Không gian học tập STEM · Dữ liệu minh họa được ghi nhãn riêng.
+  </footer>
+<div aria-live="polite" id="toast" role="status">
+</div>
+<script>
+/* Dữ liệu khoa học từ bảng tổng hợp D/H của nhóm, ưu tiên giới hạn của tab H.
+   Mốc NOAA là tham khảo rác biển, không phải thời gian biến mất hoàn toàn. */
+window.ECO_DATA = {
+    sources: {
+        law: {
+            title: 'Luật Bảo vệ môi trường 2020 – Điều 75',
+            url: 'https://congbao.chinhphu.vn/van-ban/luat-so-72-2020-qh14-32703/33751.htm',
+            note: 'Ba nhóm phân loại chất thải rắn sinh hoạt.'
+        },
+        guide: {
+            title: 'Công văn 9368/BTNMT-KSONMT (2023)',
+            url: 'https://thuvienphapluat.vn/cong-van/Tai-nguyen-Moi-truong/Cong-van-9368-BTNMT-KSONMT-2023-huong-dan-ky-thuat-ve-phan-loai-chat-thai-ran-sinh-hoat-585228.aspx',
+            note: 'Hướng dẫn kỹ thuật; đối chiếu quy định địa phương.'
+        },
+        noaa: {
+            title: 'NOAA – The Mystery of How Long Until It’s Gone',
+            url: 'https://marinedebris.noaa.gov/discover-marine-debris/mystery-how-long-until-it-s-gone',
+            note: 'Sự tồn lưu và giới hạn của mốc thời gian rác biển.'
+        },
+        noaaTable: {
+            title: 'NOAA – Citizen’s Guide, bảng 1',
+            url: 'https://repository.library.noaa.gov/view/noaa/41264',
+            note: 'Mốc tham khảo về rác thải biển được nhóm tổng hợp.'
+        },
+        epaRecycle: {
+            title: 'US EPA – How Do I Recycle Common Recyclables?',
+            url: 'https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables',
+            note: 'Hướng dẫn tái chế; tiếp nhận thay đổi theo địa phương.'
+        },
+        compost: {
+            title: 'US EPA – Composting at Home',
+            url: 'https://www.epa.gov/recycle/composting-home',
+            note: 'Nguyên liệu, độ ẩm, thông khí; thời gian tạo compost không phải mốc phân hủy từng vật.'
+        },
+        who: {
+            title: 'WHO – Guidance on Solid Waste and Health',
+            url: 'https://www.who.int/tools/compendium-on-health-and-environment/solid-waste',
+            note: 'Rủi ro sức khỏe và quản lý chất thải.'
+        },
+        warm: {
+            title: 'US EPA – Waste Reduction Model (WARM)',
+            url: 'https://www.epa.gov/warm',
+            note: 'So sánh kịch bản vòng đời; cần hệ số tương thích, không tự gán cho Việt Nam.'
+        },
+        ipcc: {
+            title: 'IPCC AR5 WG I, Chapter 8, Table 8.7 (2013)',
+            url: 'https://www.ipcc.ch/report/ar5/wg1/',
+            note: 'GWP100 của CH₄ = 28 theo trường hợp không tính phản hồi khí hậu–carbon.'
+        },
+        bank: {
+            title: 'World Bank – Lộ trình giảm thiểu nhựa dùng một lần tại Việt Nam',
+            url: 'https://www.worldbank.org/vi/country/vietnam/publication/towards-a-national-single-use-plastics-roadmap-in-vietnam-strategies-and-options-for-reducing-priority-single-use-plasti',
+            note: 'Giảm phát sinh và thay đổi hành vi.'
+        }
+    },
+    groups: {
+        food: 'Thực phẩm / hữu cơ',
+        plastic: 'Nhựa',
+        paper: 'Giấy / carton',
+        metal: 'Kim loại / thủy tinh',
+        other: 'Nguy hại / khó thu hồi khác'
+    },
+    /* ID là nhãn khuyến nghị khi huấn luyện Teachable Machine. */
+    items: [
+        {
+            id: 'bottle',
+            name: 'Chai nhựa',
+            group: 'plastic',
+            material: 'pet',
+            kind: 'plastic',
+            time: 'Khoảng 450 năm – chai đồ uống nhựa, tham khảo rác biển',
+            days: 164362.5,
+            context: 'sea',
+            risk: 'Có thể phân mảnh thành vi nhựa; không đồng nghĩa biến mất.',
+            action: 'Đổ hết chất lỏng, đọc ký hiệu, xác nhận nơi thu gom tiếp nhận.',
+            sources: ['noaa', 'noaaTable', 'epaRecycle']
+        },
+        {
+            id: 'cup',
+            name: 'Ly nhựa / hộp nhựa',
+            group: 'plastic',
+            material: 'pp',
+            kind: 'plastic',
+            time: 'Chưa có mốc thống nhất cho mọi ly/hộp.',
+            risk: 'Không xác định polymer chỉ bằng hình dáng; màng, nắp có thể khác vật liệu.',
+            action: 'Kiểm tra ký hiệu và điều kiện tiếp nhận; ưu tiên đồ dùng nhiều lần.',
+            sources: ['noaa', 'epaRecycle', 'bank']
+        },
+        {
+            id: 'bag',
+            name: 'Túi nylon',
+            group: 'plastic',
+            material: 'pe',
+            kind: 'plastic',
+            time: '10–20 năm – túi mua sắm nhựa, tham khảo rác biển',
+            days: 5478.75,
+            context: 'sea',
+            risk: 'Dễ phát tán vào cống, nước; tiếp tục tồn lưu dưới dạng mảnh nhỏ.',
+            action: 'Giảm sử dụng; thu gom riêng nếu có đơn vị tiếp nhận.',
+            sources: ['noaa', 'noaaTable', 'bank']
+        },
+        {
+            id: 'foam',
+            name: 'Hộp xốp',
+            group: 'plastic',
+            material: 'ps',
+            kind: 'plastic',
+            time: 'Chưa có mốc thống nhất cho mẫu cụ thể.',
+            risk: 'Nhẹ, dễ phát tán và phân mảnh.',
+            action: 'Giảm hộp dùng một lần; kiểm tra tiếp nhận, không đốt.',
+            sources: ['noaa', 'bank']
+        },
+        {
+            id: 'basin',
+            name: 'Thau nhựa / chai dầu gội',
+            group: 'plastic',
+            material: 'pe',
+            kind: 'plastic',
+            time: 'Chưa có mốc thống nhất.',
+            risk: 'Loại polymer phụ thuộc sản phẩm.',
+            action: 'Xác nhận ký hiệu; chỉ tái sử dụng nếu còn an toàn.',
+            sources: ['noaa', 'epaRecycle']
+        },
+        {
+            id: 'newspaper',
+            name: 'Giấy báo',
+            group: 'paper',
+            material: 'cellulose',
+            kind: 'organic',
+            time: 'Khoảng 6 tuần – tham khảo rác biển',
+            days: 42,
+            context: 'sea',
+            risk: 'Giấy ướt hoặc dính dầu mỡ giảm khả năng thu hồi.',
+            action: 'Giữ sạch, khô, chuyển giao tái chế nếu được tiếp nhận.',
+            sources: ['noaaTable', 'epaRecycle']
+        },
+        {
+            id: 'carton',
+            name: 'Bìa carton',
+            group: 'paper',
+            material: 'cellulose',
+            kind: 'organic',
+            time: 'Khoảng 2 tháng – tham khảo rác biển',
+            days: 60,
+            context: 'sea',
+            risk: 'Nhiễm bẩn làm giảm chất lượng sợi giấy.',
+            action: 'Gấp phẳng, giữ khô; tháo tạp chất khi nơi thu gom yêu cầu.',
+            sources: ['noaaTable', 'epaRecycle']
+        },
+        {
+            id: 'milk',
+            name: 'Hộp sữa giấy nhiều lớp',
+            group: 'paper',
+            material: 'composite',
+            kind: 'composite',
+            time: 'Chưa có mốc chung cho bao bì nhiều lớp.',
+            risk: 'Giấy và các lớp nhựa/nhôm biến đổi khác nhau.',
+            action: 'Dốc ráo, tráng ít nước khi cần, tìm điểm tiếp nhận bao bì nhiều lớp.',
+            sources: ['epaRecycle', 'noaa']
+        },
+        {
+            id: 'apple',
+            name: 'Lõi táo',
+            group: 'food',
+            material: 'organic',
+            kind: 'organic',
+            time: 'Khoảng 2 tháng – ví dụ lõi táo trong rác biển',
+            days: 60,
+            context: 'sea',
+            risk: 'Rác hữu cơ tồn đọng có thể gây mùi; thiếu oxy có thể sinh methane.',
+            action: 'Tách khỏi nhựa; ủ có quản lý hoặc bàn giao hữu cơ.',
+            sources: ['noaaTable', 'compost', 'who']
+        },
+        {
+            id: 'peel',
+            name: 'Vỏ trái cây / rau củ',
+            group: 'food',
+            material: 'organic',
+            kind: 'organic',
+            time: 'Phụ thuộc nguyên liệu, độ ẩm, oxy và vi sinh vật.',
+            risk: 'Có thể sinh mùi, nước rỉ rác và methane trong điều kiện thiếu oxy.',
+            action: 'Tách tem, dây buộc; ủ compost phù hợp hoặc bàn giao.',
+            sources: ['compost', 'who']
+        },
+        {
+            id: 'food',
+            name: 'Thức ăn thừa',
+            group: 'food',
+            material: 'organic',
+            kind: 'organic',
+            time: 'Không có mốc chung cho mọi thức ăn.',
+            risk: 'Tồn đọng thu hút côn trùng, gây mùi.',
+            action: 'Tách riêng; không đưa thịt, cá, sữa, dầu mỡ vào đống ủ sân vườn thông thường.',
+            sources: ['compost', 'who']
+        },
+        {
+            id: 'leaf',
+            name: 'Lá cây khô',
+            group: 'food',
+            material: 'cellulose',
+            kind: 'organic',
+            time: 'Phụ thuộc độ ẩm, kích thước và lignin.',
+            risk: 'Đốt lá ngoài trời sinh khói và bụi.',
+            action: 'Dùng như nguyên liệu nâu trong compost nếu phù hợp; thực hiện theo nơi thu gom.',
+            sources: ['compost', 'who']
+        },
+        {
+            id: 'can',
+            name: 'Lon kim loại',
+            group: 'metal',
+            material: 'metal',
+            kind: 'metal',
+            time: 'Tùy loại kim loại và điều kiện ăn mòn.',
+            risk: 'Mép sắc có thể gây thương tích; kim loại có giá trị thu hồi.',
+            action: 'Chỉ xử lý mẫu an toàn, chuyển giao tái chế.',
+            sources: ['epaRecycle', 'who']
+        },
+        {
+            id: 'glass',
+            name: 'Chai lọ thủy tinh',
+            group: 'metal',
+            material: 'glass',
+            kind: 'glass',
+            time: 'Không phân hủy sinh học như chất hữu cơ.',
+            risk: 'Mảnh vỡ có thể gây thương tích.',
+            action: 'Không chạm mảnh sắc; báo người phụ trách; chuyển giao theo hướng dẫn.',
+            sources: ['epaRecycle', 'who']
+        },
+        {
+            id: 'battery',
+            name: 'Pin / ắc quy nhỏ',
+            group: 'other',
+            material: 'battery',
+            kind: 'hazard',
+            time: 'Không dùng mốc phân hủy chung; thành phần hóa học có thể tồn lưu.',
+            risk: 'Có thể rò rỉ hóa chất, chập điện hoặc cháy.',
+            action: 'Không tháo, đập, đốt hoặc tự xử lý; chuyển giao điểm thu hồi chuyên biệt.',
+            sources: ['guide', 'who', 'epaRecycle']
+        },
+        {
+            id: 'electronics',
+            name: 'Thiết bị điện tử / bóng đèn',
+            group: 'other',
+            material: 'battery',
+            kind: 'hazard',
+            time: 'Không có mốc chung cho thiết bị đa vật liệu.',
+            risk: 'Một số thiết bị chứa thành phần nguy hại hoặc sắc nhọn.',
+            action: 'Không tháo; báo người lớn và đưa tới điểm tiếp nhận chuyên biệt.',
+            sources: ['guide', 'who']
+        },
+        {
+            id: 'chemical',
+            name: 'Bao bì còn hóa chất',
+            group: 'other',
+            material: 'unknown',
+            kind: 'hazard',
+            time: 'Không xác định nếu chưa biết thành phần.',
+            risk: 'Dư lượng hóa chất có thể gây hại.',
+            action: 'Không mở, pha trộn hoặc rửa; báo người có trách nhiệm.',
+            sources: ['guide', 'who']
+        },
+        {
+            id: 'mixed',
+            name: 'Túi rác hỗn hợp',
+            group: 'other',
+            material: 'unknown',
+            kind: 'mixed',
+            time: 'Không xác định thời gian chung cho cả túi.',
+            risk: 'Không biết thành phần bên trong; có thể có vật sắc nhọn hoặc nguy hại.',
+            action: 'Không tự mở túi lạ. Chỉ phân loại từng vật an toàn, có nguồn gốc rõ.',
+            sources: ['law', 'guide', 'who']
+        },
+        {
+            id: 'unknown',
+            name: 'Chưa xác định / ngoài tập nhãn',
+            group: 'other',
+            material: 'unknown',
+            kind: 'mixed',
+            time: 'Chưa có đủ thông tin.',
+            risk: 'Không thể kết luận từ hình ảnh.',
+            action: 'Kiểm tra nhãn hoặc hỏi người phụ trách; không chạm vật nghi nguy hại.',
+            sources: ['guide', 'who']
+        }
+    ],
+    materials: {
+        pet: {
+            name: 'PET – polyethylene terephthalate',
+            type: 'chain',
+            unit: '–O–CH₂–CH₂–O–CO–C₆H₄–CO–',
+            detail: 'Polymer polyester có nhóm ester và vòng thơm. Chai đồ uống có thể làm từ PET nhưng cần đọc ký hiệu.',
+            property: 'Bền, nhẹ; có thể phân mảnh theo thời gian.',
+            sources: ['noaa', 'epaRecycle']
+        },
+        pe: {
+            name: 'PE – polyethylene',
+            type: 'chain',
+            unit: '–CH₂–CH₂–',
+            detail: 'Mạch carbon lặp lại; HDPE và LDPE khác về cấu trúc và tính chất.',
+            property: 'Túi và bao bì có thể làm từ PE. Không suy ra loại polymer chỉ bằng ảnh.',
+            sources: ['noaa', 'epaRecycle']
+        },
+        pp: {
+            name: 'PP – polypropylene',
+            type: 'chain',
+            unit: '–CH₂–CH(CH₃)–',
+            detail: 'Mạch carbon có nhóm methyl bên cạnh.',
+            property: 'Ứng dụng trong nhiều loại hộp, nắp; kiểm tra ký hiệu.',
+            sources: ['noaa', 'epaRecycle']
+        },
+        ps: {
+            name: 'PS – polystyrene',
+            type: 'chain',
+            unit: '–CH₂–CH(C₆H₅)–',
+            detail: 'Mạch polymer có nhóm phenyl; xốp PS chứa nhiều khoảng khí.',
+            property: 'Nhẹ, dễ phát tán khi bị vỡ.',
+            sources: ['noaa', 'bank']
+        },
+        cellulose: {
+            name: 'Cellulose – sợi thực vật',
+            type: 'chain',
+            unit: '[C₆H₁₀O₅]ₙ',
+            detail: 'Polysaccharide gồm các đơn vị glucose nối β(1→4). Giấy và lá chứa cellulose, cùng các thành phần khác.',
+            property: 'Có thể bị vi sinh vật phân giải trong điều kiện phù hợp.',
+            sources: ['compost', 'epaRecycle']
+        },
+        organic: {
+            name: 'Chất hữu cơ từ thực phẩm',
+            type: 'chain',
+            unit: 'Cellulose • pectin • carbohydrate',
+            detail: 'Hỗn hợp các hợp chất hữu cơ, nước và thành phần khác; không phải một phân tử duy nhất.',
+            property: 'Có thể phân hủy sinh học; phụ thuộc điều kiện môi trường.',
+            sources: ['compost']
+        },
+        metal: {
+            name: 'Kim loại',
+            type: 'metal',
+            unit: 'Mạng nguyên tử kim loại (giản lược)',
+            detail: 'Nguyên tử kim loại sắp xếp trong mạng tinh thể; kim loại khác nhau có khả năng ăn mòn khác nhau.',
+            property: 'Có thể thu hồi trong quy trình tái chế phù hợp.',
+            sources: ['epaRecycle']
+        },
+        glass: {
+            name: 'Thủy tinh thông dụng',
+            type: 'glass',
+            unit: 'Mạng silica vô định hình',
+            detail: 'Mạng Si–O không có trật tự dài hạn như tinh thể.',
+            property: 'Không phân hủy sinh học như giấy; mảnh vỡ có thể sắc.',
+            sources: ['epaRecycle']
+        },
+        composite: {
+            name: 'Bao bì tiệt trùng nhiều lớp',
+            type: 'layers',
+            unit: 'Giấy • PE • lớp chắn nhôm (tùy loại)',
+            detail: 'Các lớp đảm nhiệm chức năng khác nhau. Có loại không sử dụng nhôm.',
+            property: 'Cần quy trình thu hồi phù hợp với cấu trúc nhiều vật liệu.',
+            sources: ['epaRecycle']
+        },
+        battery: {
+            name: 'Pin – mô hình mặt cắt',
+            type: 'battery',
+            unit: 'Điện cực • chất điện phân • vỏ',
+            detail: 'Cấu tạo và hóa học thay đổi tùy loại pin. Mô hình chỉ minh họa.',
+            property: 'Không tháo pin để khảo sát; dùng hình ảnh an toàn.',
+            sources: ['who', 'epaRecycle']
+        },
+        unknown: {
+            name: 'Chưa xác định vật liệu',
+            type: 'unknown',
+            unit: 'Chưa đủ thông tin',
+            detail: 'Không thể suy luận thành phần chính xác.',
+            property: 'Cần xác nhận nhãn và tình trạng.',
+            sources: ['guide']
+        }
+    }
+};
+
+</script>
+<script>
+/* Hàm dùng chung, lưu phiên, xuất tệp. Không lưu ảnh hoặc thông tin định danh mặc định. */
+window.ECO = (() => {
+    const $ = id => document.getElementById(id);
+    const data = window.ECO_DATA;
+    const key = 'ecosort-ai-v2';
+    const blank = () => ({
+        records: [],
+        tests: [],
+        surveys: [],
+        report: {},
+        persist: false
+    });
+    let state = blank();
+    try {
+        const saved = JSON.parse(localStorage.getItem(key) || 'null');
+        if (saved?.persist && Array.isArray(saved.records) && Array.isArray(saved.tests) && Array.isArray(saved.surveys))
+            state = { ...blank(), ...saved };
+    }
+    catch (_) { /* file:// hoặc trình duyệt chặn lưu trữ */ }
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c]));
+    const item = id => data.items.find(x => x.id === id) || data.items.at(-1);
+    const fmt = (n, d = 2) => Number(n).toLocaleString('vi-VN', { maximumFractionDigits: d });
+    const num = (id, min = 0, max = 1e6) => {
+        const raw = $(id).value.trim();
+        const v = Number(raw);
+        return raw && Number.isFinite(v) && v >= min && v <= max ? v : null;
+    };
+    const toast = message => {
+        $('toast').textContent = message;
+        $('toast').classList.add('show');
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => $('toast').classList.remove('show'), 2800);
+    };
+    const save = () => {
+        try {
+            if (state.persist)
+                localStorage.setItem(key, JSON.stringify(state));
+            else
+                localStorage.removeItem(key);
+        }
+        catch (_) {
+            if (state.persist)
+                toast('Không thể lưu trên thiết bị; dữ liệu vẫn còn trong phiên.');
+        }
+        $('home-count').textContent = state.surveys.length;
+    };
+    const record = (type, title, details, sources = []) => {
+        state.records.push({
+            type,
+            title,
+            details,
+            sources,
+            date: new Date().toISOString()
+        });
+        save();
+        toast('Đã lưu minh chứng vào hồ sơ.');
+    };
+    const options = (id, list, first) => {
+        $(id).innerHTML = list.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+        if (first)
+            $(id).value = first;
+    };
+    const on = (ids, event, fn) => ids.forEach(id => $(id).addEventListener(event, fn));
+    const sources = ids => [...new Set(ids)].filter(id => data.sources[id]).map(id => `<a class="source-link" target="_blank" rel="noopener noreferrer" href="${esc(data.sources[id].url)}">${esc(data.sources[id].title)} ↗</a>`).join('<br>');
+    const bars = (rows, max = Math.max(1, ...rows.map(r => r.value))) => rows.map(r => `<div class="bar-row"><span>${esc(r.label)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, Math.min(100, r.value / max * 100))}%;background:${r.color || '#438a65'}"></div></div><strong>${esc(r.text ?? fmt(r.value))}</strong></div>`).join('');
+    const metric = (label, value) => `<article><small>${esc(label)}</small><strong>${esc(value)}</strong></article>`;
+    const download = (name, content, type) => {
+        const url = URL.createObjectURL(new Blob([content], { type }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+    };
+    const reset = () => {
+        state = blank();
+        save();
+    };
+    const route = name => {
+        location.hash = name;
+    };
+    const decision = (x, condition, accept) => {
+        if (x.kind === 'hazard')
+            return {
+                label: 'Cần thu gom chuyên biệt',
+                tone: 'error',
+                note: 'Không bỏ vào thùng thông thường. Báo người phụ trách.'
+            };
+        if (x.kind === 'mixed')
+            return {
+                label: 'Chưa xác định thành phần',
+                tone: 'warn',
+                note: 'Không gán mốc chung. Không tự mở túi rác lạ.'
+            };
+        if (x.group === 'food' && x.id !== 'leaf')
+            return {
+                label: 'Nhóm 2 – Chất thải thực phẩm',
+                tone: '',
+                note: 'Tách riêng và chuyển giao phù hợp; compost chỉ với nguyên liệu an toàn.'
+            };
+        if (x.id === 'leaf')
+            return {
+                label: 'Hữu cơ – xác nhận quy định thu gom',
+                tone: 'warn',
+                note: 'Lá cây có thể dùng làm nguyên liệu nâu; phân loại theo nơi triển khai.'
+            };
+        if (condition === 'clean' && accept === 'yes')
+            return {
+                label: 'Nhóm 1 – Có khả năng tái sử dụng, tái chế',
+                tone: '',
+                note: 'Đã xác nhận điều kiện và nơi tiếp nhận.'
+            };
+        if (accept === 'no')
+            return {
+                label: 'Nhóm 3 – Chất thải sinh hoạt khác',
+                tone: 'warn',
+                note: 'Nếu không có luồng thu hồi phù hợp, chuyển theo hướng dẫn địa phương.'
+            };
+        return {
+            label: 'Cần xác nhận thêm',
+            tone: 'warn',
+            note: 'Kiểm tra tình trạng, ký hiệu và khả năng tiếp nhận trước khi kết luận.'
+        };
+    };
+    return {
+        $,
+        data,
+        get state() {
+            return state;
+        },
+        esc,
+        item,
+        fmt,
+        num,
+        toast,
+        save,
+        record,
+        options,
+        on,
+        sources,
+        bars,
+        metric,
+        download,
+        reset,
+        route,
+        decision
+    };
+})();
+
+</script>
+<script>
+/* Nhận diện thật chỉ khi nạp thành công mô hình Teachable Machine. */
+(() => {
+    const E = ECO, { $, data, esc, item } = E;
+    let model = null, image = null, stream = null, objectURL = null, last = null, imageVersion = 0;
+    const labels = Object.fromEntries(data.items.flatMap(x => [[x.id.toLowerCase(), x.id], [x.name.toLowerCase(), x.id]]));
+    const refresh = () => {
+        const x = item($('scan-item').value);
+        const d = E.decision(x, $('scan-condition').value, $('scan-accept').value);
+        $('scan-result').className = 'result ' + d.tone;
+        $('scan-result').innerHTML = `<h3>${esc(d.label)}</h3><p>${esc(d.note)}</p><p><b>Vật dụng:</b> ${esc(x.name)} · ${esc(data.groups[x.group])}</p><p><b>Mốc tham khảo:</b> ${esc(x.time)}</p><p><b>Lưu ý:</b> ${esc(x.action)}</p>${E.sources(['law', 'guide', ...x.sources])}`;
+        $('scan-save').disabled = !$('scan-confirm').checked;
+    };
+    const resetDetails = () => {
+        $('scan-polymer').value = 'unknown';
+        $('scan-condition').value = 'unknown';
+        $('scan-accept').value = 'unknown';
+    };
+    const clearPrediction = () => {
+        last = null;
+        $('prediction-list').innerHTML = '';
+        $('scan-confirm').checked = false;
+        refresh();
+    };
+    const setImage = async (url) => {
+        const version = ++imageVersion;
+        image = null;
+        $('predict').disabled = true;
+        $('scan-item').value = 'unknown';
+        resetDetails();
+        clearPrediction();
+        const im = new Image();
+        im.alt = 'Ảnh vật dụng đang khảo sát';
+        im.src = url;
+        try {
+            await im.decode();
+            if (version !== imageVersion)
+                return;
+            image = im;
+            $('scan-preview').replaceChildren(im);
+            $('predict').disabled = !model;
+            $('ai-message').textContent = model ? 'Ảnh đã sẵn sàng để nhận diện.' : 'Ảnh đã tải. Nạp mô hình hoặc xác nhận thủ công.';
+        }
+        catch (_) {
+            E.toast('Không đọc được ảnh. Hãy thử JPG hoặc PNG.');
+        }
+    };
+    const stopCamera = () => {
+        stream?.getTracks().forEach(t => t.stop());
+        stream = null;
+        $('camera-video').srcObject = null;
+        $('camera-video').hidden = true;
+        $('camera-shot').hidden = true;
+        $('camera-stop').hidden = true;
+    };
+    const sample = () => {
+        ++imageVersion;
+        image = null;
+        if (objectURL) {
+            URL.revokeObjectURL(objectURL);
+            objectURL = null;
+        }
+        const x = item($('scan-sample').value);
+        $('scan-item').value = x.id;
+        resetDetails();
+        $('scan-preview').innerHTML = `<div><div style="font-size:72px">${({
+            plastic: '♻',
+            paper: '▤',
+            food: '❧',
+            metal: '◈',
+            other: '⚠'
+        })[x.group]}</div><strong>${esc(x.name)}</strong><p>Mẫu học tập, không chạy AI</p></div>`;
+        $('predict').disabled = true;
+        $('ai-message').textContent = 'Mẫu học tập: nhãn đã biết, không phải kết quả AI.';
+        clearPrediction();
+    };
+    const script = src => new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(Error('Không tải được thư viện AI.'));
+        document.head.append(s);
+    });
+    $('load-model').addEventListener('click', async () => {
+        $('load-model').disabled = true;
+        $('predict').disabled = true;
+        model = null;
+        clearPrediction();
+        $('ai-message').textContent = 'Đang nạp mô hình...';
+        $('model-status').textContent = '● Đang nạp AI';
+        try {
+            const url = new URL($('model-url').value.trim().replace(/\/?$/, '/'), location.href);
+            if (!['http:', 'https:'].includes(url.protocol))
+                throw Error('Dùng Live Server (http://localhost) để nạp mô hình.');
+            if (!window.tf)
+                await script('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+            if (!window.tmImage)
+                await script('https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js');
+            model = await tmImage.load(new URL('model.json', url).href, new URL('metadata.json', url).href);
+            $('ai-message').textContent = 'Mô hình đã nạp. Tải ảnh rồi nhấn Nhận diện ảnh.';
+            $('model-status').textContent = '● AI đã nạp';
+            $('predict').disabled = !image;
+        }
+        catch (e) {
+            $('ai-message').textContent = 'Chưa nạp được mô hình: ' + e.message;
+            $('model-status').textContent = '● Chưa nạp AI';
+        }
+        finally {
+            $('load-model').disabled = false;
+        }
+    });
+    $('predict').addEventListener('click', async () => {
+        if (!model || !image)
+            return;
+        const threshold = E.num('threshold', 0, 100);
+        if (threshold === null)
+            return E.toast('Ngưỡng phải từ 0 đến 100.');
+        const version = imageVersion;
+        $('predict').disabled = true;
+        $('load-model').disabled = true;
+        try {
+            const p = (await model.predict(image)).sort((a, b) => b.probability - a.probability);
+            if (version !== imageVersion || !p.length)
+                return;
+            const top = p[0], mapped = labels[top.className.trim().toLowerCase()];
+            const accepted = top.probability * 100 >= threshold && mapped && mapped !== 'unknown';
+            last = {
+                label: top.className,
+                id: accepted ? mapped : 'unknown',
+                score: top.probability,
+                threshold
+            };
+            $('prediction-list').innerHTML = E.bars(p.slice(0, 5).map(x => ({
+                label: x.className,
+                value: x.probability * 100,
+                text: E.fmt(x.probability * 100, 1) + '%'
+            })), 100);
+            $('scan-item').value = last.id;
+            resetDetails();
+            $('scan-confirm').checked = false;
+            $('ai-message').textContent = accepted ? 'Dự đoán: ' + top.className + '. Hãy xác nhận lại.' : 'Chưa đủ căn cứ hoặc nhãn chưa ánh xạ. Xác nhận thủ công.';
+            refresh();
+        }
+        catch (e) {
+            E.toast('Lỗi nhận diện: ' + e.message);
+        }
+        finally {
+            $('predict').disabled = !model || !image;
+            $('load-model').disabled = false;
+        }
+    });
+    E.options('scan-item', data.items, 'unknown');
+    E.options('scan-sample', data.items, 'bottle');
+    $('scan-sample').addEventListener('change', sample);
+    $('scan-file').addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f)
+            return;
+        if (!f.type.startsWith('image/') || f.size > 15 * 1024 * 1024)
+            return E.toast('Chọn ảnh tối đa 15 MB.');
+        if (objectURL)
+            URL.revokeObjectURL(objectURL);
+        objectURL = URL.createObjectURL(f);
+        setImage(objectURL);
+        e.target.value = '';
+    });
+    $('camera-start').addEventListener('click', async () => {
+        try {
+            stopCamera();
+            if (!navigator.mediaDevices?.getUserMedia)
+                throw Error('Cần localhost hoặc HTTPS.');
+            stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+            if ($('scan').hidden) {
+                stopCamera();
+                return;
+            }
+            $('camera-video').srcObject = stream;
+            $('camera-video').hidden = false;
+            $('camera-shot').hidden = false;
+            $('camera-stop').hidden = false;
+        }
+        catch (e) {
+            E.toast('Không mở được camera: ' + e.message);
+        }
+    });
+    $('camera-shot').addEventListener('click', () => {
+        const v = $('camera-video');
+        if (!v.videoWidth)
+            return E.toast('Camera chưa sẵn sàng.');
+        const c = document.createElement('canvas');
+        c.width = v.videoWidth;
+        c.height = v.videoHeight;
+        c.getContext('2d').drawImage(v, 0, 0);
+        setImage(c.toDataURL('image/jpeg', .9));
+        stopCamera();
+    });
+    $('camera-stop').addEventListener('click', stopCamera);
+    E.on(['scan-item', 'scan-polymer', 'scan-condition', 'scan-accept'], 'change', () => {
+        $('scan-confirm').checked = false;
+        refresh();
+    });
+    $('scan-confirm').addEventListener('change', refresh);
+    $('scan-save').addEventListener('click', () => {
+        if (!$('scan-confirm').checked)
+            return;
+        const x = item($('scan-item').value), d = E.decision(x, $('scan-condition').value, $('scan-accept').value);
+        E.record('scan', x.name, {
+            decision: d.label,
+            polymer: $('scan-polymer').value,
+            condition: $('scan-condition').value,
+            accept: $('scan-accept').value,
+            prediction: last,
+            source: last ? 'AI + xác nhận' : 'Xác nhận thủ công / mẫu'
+        }, ['law', 'guide', ...x.sources]);
+    });
+    $('scan-material').addEventListener('click', () => {
+        const x = item($('scan-item').value);
+        const polymer = $('scan-polymer').value;
+        const known = {
+            PET: 'pet',
+            HDPE: 'pe',
+            LDPE: 'pe',
+            PP: 'pp',
+            PS: 'ps'
+        };
+        $('material-select').value = x.group === 'plastic' ? (known[polymer] || 'unknown') : x.material;
+        $('material-select').dispatchEvent(new Event('change'));
+        $('materials').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    E.scan = { stopCamera, getLast: () => last };
+    refresh();
+})();
+
+</script>
+<script>
+/* Mô hình SVG giáo dục, có tương tác; không phải cấu trúc 3D chính xác. */
+(() => {
+    const E = ECO, { $, data, esc } = E;
+    let layer = 1;
+    const wrap = inside => `<svg viewBox="0 0 360 210" role="img" aria-label="Sơ đồ vật liệu giản lược" xmlns="http://www.w3.org/2000/svg">${inside}</svg>`;
+    function diagram(m) {
+        if (m.type === 'layers') {
+            const names = ['PE – chống ẩm', 'Giấy – tạo độ cứng', 'PE – liên kết', 'Nhôm – lớp chắn', 'PE – lớp trong'];
+            const colors = ['#91c9dc', '#d3b284', '#91c9dc', '#9ca9af', '#91c9dc'];
+            return wrap(names.map((n, i) => `<g opacity="${i === layer ? 1 : .45}"><path d="M45 ${30 + i * 24} L195 ${10 + i * 24} L305 ${53 + i * 24} L155 ${73 + i * 24}Z" fill="${colors[i]}" stroke="${i === layer ? '#236d51' : '#778b82'}" stroke-width="${i === layer ? 3 : 1}"/><text x="173" y="${45 + i * 24}" font-size="11" text-anchor="middle" fill="#19372c">${i === layer ? esc(n) : ''}</text></g>`).join(''));
+        }
+        if (m.type === 'metal' || m.type === 'glass') {
+            const points = Array.from({ length: 24 }, (_, i) => ({ x: 48 + (i % 6) * 52 + (m.type === 'glass' ? ((i * 17) % 23) - 11 : 0), y: 32 + Math.floor(i / 6) * 43 + (m.type === 'glass' ? ((i * 11) % 19) - 9 : 0) }));
+            return wrap(points.map((p, i) => `${i % 6 !== 5 ? `<path d="M${p.x} ${p.y}L${points[i + 1].x} ${points[i + 1].y}" stroke="#8ea9a0" stroke-width="3"/>` : ''}${i < 18 ? `<path d="M${p.x} ${p.y}L${points[i + 6].x} ${points[i + 6].y}" stroke="#8ea9a0" stroke-width="3"/>` : ''}`).join('') + points.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="${m.type === 'metal' ? 15 : 9}" fill="${m.type === 'metal' ? '#9aaeb4' : i % 2 ? '#c8e4d0' : '#4c8d78'}" stroke="#597b72"/>`).join('') + '<text x="180" y="199" text-anchor="middle" font-size="12" fill="#315a47">Mạng cấu trúc minh họa</text>');
+        }
+        if (m.type === 'battery')
+            return wrap('<rect x="105" y="22" width="150" height="166" rx="12" fill="#9aa9a8" stroke="#35574c" stroke-width="3"/><rect x="155" y="7" width="50" height="17" rx="4" fill="#71857c"/><rect x="120" y="38" width="120" height="132" rx="5" fill="#e6d2a5"/><rect x="139" y="42" width="28" height="124" fill="#678f9d"/><rect x="190" y="42" width="28" height="124" fill="#8e6952"/><text x="180" y="201" text-anchor="middle" font-size="12" fill="#315a47">Mô hình mặt cắt – không tháo pin thật</text>');
+        if (m.type === 'unknown')
+            return wrap('<text x="180" y="115" font-size="24" text-anchor="middle" fill="#587266">Chưa xác định</text>');
+        return wrap(Array.from({ length: 5 }, (_, i) => `<g><rect x="${20 + i * 66}" y="55" width="55" height="66" rx="12" fill="${i % 2 ? '#d3e8d1' : '#9bc7ad'}" stroke="#477b64"/><circle cx="${34 + i * 66}" cy="74" r="5" fill="#528a72"/><circle cx="${60 + i * 66}" cy="101" r="5" fill="#528a72"/><path d="M${34 + i * 66} 74 L${60 + i * 66} 101" stroke="#528a72" stroke-width="2"/>${i < 4 ? `<path d="M${75 + i * 66} 88h11" stroke="#477b64" stroke-width="3"/>` : ''}</g>`).join('') + `<text x="180" y="151" text-anchor="middle" font-size="11" fill="#315a47">${esc(m.unit)}</text><text x="180" y="177" text-anchor="middle" font-size="11" fill="#587266">Các đơn vị / thành phần minh họa</text>`);
+    }
+    function render() {
+        const m = data.materials[$('material-select').value];
+        $('material-model').innerHTML = diagram(m);
+        $('material-controls').innerHTML = '';
+        if (m.type === 'layers')
+            ['PE ngoài', 'Giấy', 'PE giữa', 'Nhôm', 'PE trong'].forEach((name, i) => {
+                const b = document.createElement('button');
+                b.className = 'btn small' + (i === layer ? ' primary' : '');
+                b.textContent = name;
+                b.onclick = () => {
+                    layer = i;
+                    render();
+                };
+                $('material-controls').append(b);
+            });
+        $('material-detail').innerHTML = `<p class="eyebrow">HỒ SƠ VẬT LIỆU</p><h2>${esc(m.name)}</h2><div class="formula">${esc(m.unit)}</div><h3>Cấu trúc</h3><p>${esc(m.detail)}</p><h3>Tính chất & ứng dụng</h3><p>${esc(m.property)}</p><h3>Nguồn đọc thêm</h3>${E.sources(m.sources)}<p class="hint">Kiến thức khái quát theo bảng tổng hợp khoa học của nhóm, không xác nhận vật liệu của ảnh.</p>`;
+    }
+    E.options('material-select', Object.entries(data.materials).map(([id, x]) => ({ id, name: x.name })), 'pet');
+    $('material-select').addEventListener('change', render);
+    $('material-library').innerHTML = data.items.map(x => `<div class="library-item"><small>${esc(data.groups[x.group])}</small><h3>${esc(x.name)}</h3><p>${esc(x.time)}</p><p>${esc(x.risk)}</p><button class="btn small" data-material="${x.material}">Xem cấu trúc</button></div>`).join('');
+    $('material-library').addEventListener('click', e => {
+        const key = e.target.dataset.material;
+        if (key) {
+            $('material-select').value = key;
+            render();
+            $('material-model').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
+    render();
+})();
+
+</script>
+<script>
+/* Giai đoạn định tính, không biến số nào được dùng để tạo số ngày không có căn cứ. */
+(() => {
+    const E = ECO, { $, data, esc, item } = E;
+    const stages = ['Ban đầu', 'Biến đổi', 'Tiếp diễn', 'Dài hạn'];
+    const envNames = {
+        soil: 'Đất',
+        sea: 'Môi trường biển',
+        landfill: 'Chôn lấp thiếu oxy',
+        compost: 'Ủ compost'
+    };
+    function draw(kind, s, env) {
+        const ground = env === 'sea' ? '#8bbbcf' : '#b19a76';
+        let obj = '';
+        if (kind === 'plastic') {
+            if (s < 2)
+                obj = `<path d="M157 25h46v24q34 14 34 41v54q0 12-12 12h-90q-12 0-12-12V90q0-27 34-41z" fill="#9bd0df" stroke="#518d9f" stroke-width="3"/><rect x="123" y="89" width="114" height="34" fill="#d8f0f5"/>${s === 1 ? '<path d="M150 54l25 32-14 28m55-48l-19 28 20 31" stroke="white" stroke-width="3" fill="none"/>' : ''}`;
+            else
+                obj = Array.from({ length: s === 2 ? 18 : 50 }, (_, i) => `<path d="M${35 + (i * 43) % 290} ${42 + (i * 23) % 112}l${s === 2 ? 11 : 3} -3l4 ${s === 2 ? 12 : 5}l-9 3z" fill="#7db7cb" stroke="#538b9d" stroke-width=".6"/>`).join('');
+        }
+        else if (kind === 'organic') {
+            obj = s < 3 ? `<path d="M79 80q93 78 202-25Q265 151 178 155Q98 154 79 80Z" fill="${['#e1ba55', '#aa8b46', '#80623f'][s]}" stroke="#8c733d" stroke-width="2"/>` : '';
+            obj += Array.from({ length: s * 13 }, (_, i) => `<circle cx="${75 + (i * 37) % 210}" cy="${s === 3 ? 125 + (i * 11) % 28 : 95 + (i * 17) % 47}" r="${s + 1}" fill="#6b523b" opacity=".8"/>`).join('');
+        }
+        else if (kind === 'metal') {
+            obj = '<rect x="130" y="40" width="100" height="115" rx="12" fill="#aebbc1" stroke="#637a7f" stroke-width="2"/><ellipse cx="180" cy="40" rx="50" ry="12" fill="#cdd9dc"/>' + Array.from({ length: s * 10 }, (_, i) => `<circle cx="${138 + i * 17 % 84}" cy="${53 + i * 19 % 91}" r="${s + 2}" fill="#8b6443" opacity=".7"/>`).join('');
+        }
+        else
+            obj = `<rect x="100" y="45" width="160" height="106" rx="14" fill="#d4dfd9" stroke="#779087" stroke-width="2"/><text x="180" y="108" text-anchor="middle" font-size="15" fill="#38564a">${kind === 'glass' ? 'Tồn lưu / vỡ' : kind === 'composite' ? 'Nhiều vật liệu' : 'Chưa xác định'}</text>`;
+        return `<svg viewBox="0 0 360 190" role="img" aria-label="Giai đoạn biến đổi minh họa"><rect width="360" height="190" rx="12" fill="#deede5"/><path d="M0 151Q80 142 180 151T360 151V190H0Z" fill="${ground}"/>${obj}</svg>`;
+    }
+    function render() {
+        const x = item($('decomp-item').value), s = +$('decomp-stage').value, env = $('decomp-env').value;
+        const notes = [];
+        let phase = 'Không có chuỗi biến đổi xác định cho mẫu này.';
+        if (x.kind === 'organic') {
+            phase = ['Vật liệu hữu cơ ban đầu.', 'Vi sinh vật có thể bắt đầu phân giải.', 'Các hợp chất hữu cơ tiếp tục biến đổi.', 'Sản phẩm phân hủy tùy môi trường; không mặc định tạo compost.'][s];
+            if ($('decomp-moisture').value === 'dry')
+                notes.push('Thiếu ẩm có thể hạn chế hoạt động vi sinh vật.');
+            if ($('decomp-moisture').value === 'wet')
+                notes.push('Quá ẩm có thể làm giảm thông khí.');
+            if (env === 'landfill' || $('decomp-air').value === 'no')
+                notes.push('Thiếu oxy: có thể phát sinh methane khi phân giải hữu cơ.');
+            if ($('decomp-size').value === 'small')
+                notes.push('Kích thước nhỏ tăng diện tích tiếp xúc; không quy đổi thành số ngày.');
+            if (env === 'compost')
+                notes.push('Chỉ nguyên liệu phù hợp mới đưa vào đống ủ có quản lý.');
+        }
+        else if (x.kind === 'plastic') {
+            phase = ['Vật dụng nhựa nguyên vẹn.', 'Phong hóa bề mặt có thể xảy ra.', 'Tác động môi trường có thể làm phân mảnh.', 'Hạt nhỏ có thể tiếp tục tồn lưu; không đồng nghĩa phân hủy hoàn toàn.'][s];
+            notes.push($('decomp-light').value === 'high' ? 'Ánh sáng có thể góp phần phong hóa quang hóa.' : 'Thiếu ánh sáng có thể hạn chế phong hóa quang hóa.');
+            if ($('decomp-size').value === 'small')
+                notes.push('Mảnh nhỏ không đồng nghĩa vật liệu đã phân hủy.');
+            if (env === 'compost')
+                notes.push('Không mặc định nhựa thường phân hủy trong compost.');
+        }
+        else if (x.kind === 'metal') {
+            phase = ['Kim loại ban đầu.', 'Bề mặt có thể biến đổi.', 'Có thể hình thành sản phẩm ăn mòn.', 'Vật liệu và sản phẩm ăn mòn có thể tồn lưu.'][s];
+            notes.push('Tốc độ phụ thuộc loại kim loại, nước và điều kiện hóa học.');
+        }
+        else if (x.kind === 'glass')
+            notes.push('Thủy tinh không phân hủy sinh học như chất hữu cơ.');
+        else
+            notes.push('Không gán giai đoạn định lượng hoặc mốc chung cho vật liệu chưa xác định, nhiều lớp hoặc nguy hại.');
+        $('decomp-art').innerHTML = draw(x.kind, s, env);
+        $('stage-label').textContent = stages[s];
+        $('decomp-result').innerHTML = `<h3>${esc(phase)}</h3><div class="notice">${notes.map(esc).join(' ') || 'Môi trường và thành phần quyết định quá trình biến đổi.'}</div><p><b>Mốc tham khảo:</b> ${esc(x.time)}</p>${x.context && env !== x.context ? '<p class="hint">Mốc trên không áp dụng cho môi trường vừa chọn.</p>' : ''}${E.sources(x.sources)}`;
+        return {
+            item: x.name,
+            env: envNames[env],
+            stage: stages[s],
+            moisture: $('decomp-moisture').selectedOptions[0].text,
+            air: $('decomp-air').selectedOptions[0].text,
+            light: $('decomp-light').selectedOptions[0].text,
+            size: $('decomp-size').selectedOptions[0].text,
+            phase,
+            notes,
+            hypothesis: $('decomp-hypothesis').value,
+            limit: 'Mô phỏng định tính'
+        };
+    }
+    E.options('decomp-item', data.items, 'bottle');
+    E.on(['decomp-item', 'decomp-env', 'decomp-moisture', 'decomp-air', 'decomp-light', 'decomp-size', 'decomp-stage'], 'input', render);
+    $('decomp-save').onclick = () => E.record('decomp', 'Thực nghiệm phân hủy', render(), item($('decomp-item').value).sources);
+    $('timeline').innerHTML = E.bars(data.items.filter(x => x.days).sort((a, b) => a.days - b.days).map(x => ({
+        label: x.name,
+        value: Math.log10(x.days),
+        text: x.time.split(' – ')[0]
+    })), Math.log10(164362.5)) + '<p class="hint">Chiều dài thanh theo log₁₀(số ngày tham khảo), túi nylon dùng trung điểm khoảng 10–20 năm chỉ để vẽ. ' + E.sources(['noaaTable', 'noaa']) + '</p>';
+    render();
+})();
+
+</script>
+<script>
+(() => {
+    const E = ECO, { $, fmt } = E;
+    function methane() {
+        const m = E.num('methane', 0, 100000);
+        $('methane-result').textContent = m === null ? 'Nhập khối lượng hợp lệ' : fmt(m * 28) + ' kg CO₂e';
+        $('methane-bars').innerHTML = m === null ? '' : E.bars([{
+                label: 'CH₄',
+                value: m,
+                text: fmt(m) + ' kg'
+            }, {
+                label: 'CO₂e',
+                value: m * 28,
+                text: fmt(m * 28) + ' kg'
+            }]);
+    }
+    $('methane').addEventListener('input', methane);
+    const notes = {
+        gas: 'Chất hữu cơ trong điều kiện thiếu oxy có thể sinh CH₄. Mức phát thải phụ thuộc điều kiện và hệ thống thu hồi khí.',
+        water: 'Nước rỉ rác không được kiểm soát có thể mang chất ô nhiễm vào đất và nguồn nước.',
+        plastic: 'Nhựa có thể phong hóa, phân mảnh và phát tán. Không mặc định đã biến mất.',
+        hazard: 'Pin, bóng đèn và dư lượng hóa chất cần luồng xử lý chuyên biệt. Không tự mở hoặc đốt.'
+    };
+    function pollution() {
+        const k = $('pollution-select').value;
+        $('pollution-note').textContent = notes[k];
+        $('pollution-art').innerHTML = `<svg viewBox="0 0 360 210" role="img" aria-label="Mặt cắt bãi rác giản lược"><rect width="360" height="210" rx="12" fill="#dceee8"/><rect y="98" width="360" height="76" fill="#b8a082"/><rect y="174" width="360" height="36" fill="#8abacb"/><path d="M45 98l38-28 34 7 40-38 47 24 28-8 55 43z" fill="#7b8876"/><g stroke="${k === 'gas' ? '#ba623b' : '#9baaa0'}" stroke-width="${k === 'gas' ? 4 : 2}" stroke-dasharray="6 4" fill="none"><path d="M100 71Q90 44 100 19M160 47Q150 20 160 5M215 62Q205 39 215 13"/></g><g stroke="${k === 'water' || k === 'hazard' ? '#b76338' : '#6b8e6f'}" stroke-width="${k === 'water' || k === 'hazard' ? 4 : 2}" stroke-dasharray="6 4" fill="none"><path d="M109 100Q115 140 140 184M180 100Q174 145 190 188M235 100Q222 144 235 184"/></g>${Array.from({ length: 16 }, (_, i) => `<rect x="${74 + i * 37 % 170}" y="${75 + i * 13 % 23}" width="8" height="4" rx="1" fill="${k === 'plastic' ? '#eac64b' : '#b7cdb9'}"/>`).join('')}<g font-size="11" fill="#244e3b"><text x="12" y="22">Khí thải</text><text x="267" y="86">Rác</text><text x="11" y="144">Đất</text><text x="11" y="199">Nước ngầm</text></g></svg>`;
+    }
+    $('pollution-select').addEventListener('change', pollution);
+    function scenario() {
+        const mass = E.num('carbon-mass', 0, 100000), a = +$('carbon-a').value / 100, b = +$('carbon-b').value / 100;
+        $('carbon-a-label').textContent = fmt(a * 100) + '%';
+        $('carbon-b-label').textContent = fmt(b * 100) + '%';
+        if (mass === null) {
+            $('carbon-flow').textContent = 'Nhập khối lượng hợp lệ.';
+            $('carbon-result').textContent = 'Chưa tính.';
+            return null;
+        }
+        $('carbon-flow').innerHTML = E.bars([{
+                label: 'A – chôn lấp',
+                value: mass * (1 - a),
+                text: fmt(mass * (1 - a)) + ' kg',
+                color: '#b18c60'
+            }, {
+                label: 'A – chuyển giao',
+                value: mass * a,
+                text: fmt(mass * a) + ' kg'
+            }, {
+                label: 'B – chôn lấp',
+                value: mass * (1 - b),
+                text: fmt(mass * (1 - b)) + ' kg',
+                color: '#b18c60'
+            }, {
+                label: 'B – chuyển giao',
+                value: mass * b,
+                text: fmt(mass * b) + ' kg'
+            }], Math.max(1, mass));
+        const land = E.num('ef-land', -1e6, 1e6), alt = E.num('ef-alt', -1e6, 1e6), source = $('ef-source').value.trim();
+        let co2 = null;
+        if (land !== null && alt !== null && source) {
+            const A = mass * ((1 - a) * land + a * alt), B = mass * ((1 - b) * land + b * alt);
+            co2 = {
+                A,
+                B,
+                difference: A - B,
+                land,
+                alt,
+                source
+            };
+            $('carbon-result').textContent = `A: ${fmt(A)} kg CO₂e; B: ${fmt(B)} kg CO₂e; A − B: ${fmt(A - B)} kg CO₂e. Hệ số do người dùng nhập.`;
+        }
+        else
+            $('carbon-result').textContent = 'Chưa tính CO₂e: cần hai hệ số và nguồn tương thích. Không dùng hệ số giả định làm dữ liệu thực.';
+        return {
+            mass,
+            divertA: a,
+            divertB: b,
+            landfillA: mass * (1 - a),
+            landfillB: mass * (1 - b),
+            co2,
+            limit: 'Kịch bản giả định, chưa phải đo thực tế'
+        };
+    }
+    E.on(['carbon-mass', 'carbon-a', 'carbon-b', 'ef-land', 'ef-alt', 'ef-source'], 'input', scenario);
+    $('carbon-save').onclick = () => {
+        const s = scenario();
+        if (s)
+            E.record('carbon', 'Kịch bản xử lý', s, ['warm', 'ipcc']);
+        else
+            E.toast('Khối lượng chưa hợp lệ.');
+    };
+    methane();
+    pollution();
+    scenario();
+})();
+
+</script>
+<script>
+(() => {
+    const E = ECO, { $, esc } = E;
+    function compost() {
+        const ratio = +$('compost-ratio').value, moisture = $('compost-moisture').value, air = $('compost-air').checked, safe = $('compost-safe').checked;
+        $('compost-ratio-label').textContent = ratio + ':1';
+        const notes = [];
+        if (ratio < 2)
+            notes.push('Tăng vật liệu nâu.');
+        if (ratio > 3)
+            notes.push('Kiểm tra lượng vật liệu xanh.');
+        if (moisture === 'dry')
+            notes.push('Hỗn hợp quá khô.');
+        if (moisture === 'wet')
+            notes.push('Quá ẩm: kiểm tra thoát nước.');
+        if (!air)
+            notes.push('Cần thông khí phù hợp.');
+        if (!safe)
+            notes.push('Không triển khai thật khi nguyên liệu hoặc giám sát chưa phù hợp.');
+        const result = notes.length ? notes.join(' ') : 'Điều kiện mô phỏng thuận lợi theo hướng dẫn tham khảo.';
+        $('compost-result').className = 'notice ' + (notes.length ? 'warn' : '');
+        $('compost-result').textContent = result;
+        $('compost-art').innerHTML = `<svg viewBox="0 0 360 205" role="img" aria-label="Thùng ủ mô phỏng"><rect x="92" y="10" width="176" height="17" rx="5" fill="#3e7554"/><path d="M102 27H258L242 190H118Z" fill="#c9e0ce" stroke="#3e7554" stroke-width="3"/>${Array.from({ length: 12 }, (_, i) => `<path d="M${106 + i} ${34 + i * 12}H${254 - i}L${253 - i} ${46 + i * 12}H${107 + i}Z" fill="${i < Math.round(12 * ratio / (ratio + 1)) ? '#ad8a58' : '#79a959'}"/>`).join('')}${air ? [55, 85, 115, 145].map(y => `<circle cx="109" cy="${y}" r="3" fill="#3e7554"/><path d="M62 ${y}h36l-7 -5m7 5l-7 5" stroke="#6398ad" stroke-width="2" fill="none"/>`).join('') : ''}<text x="180" y="201" text-anchor="middle" font-size="11" fill="#315a47">Tỷ lệ thể tích minh họa</text></svg>`;
+        return {
+            ratio,
+            moisture: $('compost-moisture').selectedOptions[0].text,
+            air,
+            safe,
+            result,
+            limit: 'Định tính, không dự báo thời gian tạo phân'
+        };
+    }
+    E.on(['compost-ratio', 'compost-moisture', 'compost-air', 'compost-safe'], 'input', compost);
+    $('compost-save').onclick = () => E.record('compost', 'Thiết kế thùng ủ', compost(), ['compost']);
+    const sequences = {
+        plastic: ['Thu gom', 'Phân loại', 'Làm sạch', 'Nghiền', 'Tạo hạt', 'Sản phẩm mới'],
+        paper: ['Thu gom', 'Phân loại', 'Tạo bột giấy', 'Xử lý bột', 'Sản xuất giấy'],
+        metal: ['Thu gom', 'Phân loại', 'Xử lý công nghiệp', 'Thu hồi kim loại', 'Sản phẩm mới']
+    };
+    let order = [];
+    function factory() {
+        const seq = sequences[$('factory-type').value];
+        $('factory-options').innerHTML = '';
+        [...seq].reverse().forEach(step => {
+            const b = document.createElement('button');
+            b.className = 'btn small';
+            b.textContent = step;
+            b.disabled = order.includes(step);
+            b.onclick = () => {
+                order.push(step);
+                factory();
+            };
+            $('factory-options').append(b);
+        });
+        $('factory-order').innerHTML = order.map((s, i) => `<span>${i + 1}. ${esc(s)}</span>`).join('');
+    }
+    function reset() {
+        order = [];
+        factory();
+        $('factory-result').textContent = 'Chưa hoàn thành.';
+    }
+    $('factory-type').onchange = reset;
+    $('factory-reset').onclick = reset;
+    $('factory-check').onclick = () => {
+        const seq = sequences[$('factory-type').value];
+        if (order.length !== seq.length) {
+            $('factory-result').textContent = 'Chọn đủ các công đoạn.';
+            return;
+        }
+        const correct = seq.every((s, i) => s === order[i]);
+        $('factory-result').textContent = correct ? 'Đúng trình tự giản lược. Đã lưu kết quả.' : 'Chưa đúng. Hãy suy nghĩ về vai trò làm sạch, phân loại và xử lý.';
+        if (correct)
+            E.record('factory', 'Dây chuyền ' + $('factory-type').selectedOptions[0].text, { order: [...order] }, ['epaRecycle']);
+    };
+    $('design-save').onclick = () => {
+        const plan = $('design-plan').value.trim(), test = $('design-test').value.trim();
+        if (!plan || !test)
+            return E.toast('Điền phương án và tiêu chí kiểm thử.');
+        E.record('design', 'Giảm ly dùng một lần', { plan, test }, ['bank']);
+    };
+    compost();
+    reset();
+})();
+
+</script>
+<script>
+/* Ma trận nhầm lẫn: dữ liệu giả lập tách riêng khỏi dữ liệu do nhóm kiểm thử. */
+(() => {
+    const E = ECO, { $, esc, item, data, fmt } = E;
+    let demo = false;
+    const demoIds = ['peel', 'bottle', 'carton', 'can', 'battery'];
+    const counts = [[19, 1, 0, 0, 0], [1, 16, 2, 1, 0], [1, 1, 18, 0, 0], [0, 1, 0, 19, 0], [0, 1, 0, 2, 17]];
+    const example = counts.flatMap((row, i) => row.flatMap((n, j) => Array.from({ length: n }, () => ({
+        actual: demoIds[i],
+        predicted: demoIds[j],
+        condition: 'Minh họa'
+    }))));
+    const predictedList = [...data.items.filter(x => x.id !== 'unknown'), { id: 'unknown', name: 'Từ chối / chưa xác định' }];
+    E.options('test-actual', data.items, 'bottle');
+    E.options('test-predicted', predictedList, 'bottle');
+    function render() {
+        const rows = demo ? example : E.state.tests;
+        const ids = [...new Set(rows.flatMap(x => [x.actual, x.predicted]))];
+        const correct = rows.filter(r => r.actual === r.predicted).length;
+        $('test-metrics').innerHTML = E.metric('Số ảnh', rows.length) + E.metric('Đúng', correct) + E.metric('Accuracy', rows.length ? fmt(correct / rows.length * 100, 1) + '%' : '—');
+        $('test-label').textContent = demo ? 'DỮ LIỆU MINH HỌA – không được lưu vào kết quả thật.' : 'Dữ liệu nhóm tự xác nhận, chưa được kiểm định độc lập.';
+        if (!rows.length) {
+            $('confusion').textContent = 'Chưa có lần kiểm thử nào.';
+            $('test-class-metrics').textContent = '';
+            return;
+        }
+        const mat = ids.map(a => ids.map(p => rows.filter(r => r.actual === a && r.predicted === p).length));
+        $('confusion').innerHTML = '<table class="matrix"><thead><tr><th>Thực tế ↓ / AI →</th>' + ids.map(id => `<th>${esc(item(id).name)}</th>`).join('') + '</tr></thead><tbody>' + mat.map((row, i) => `<tr><th>${esc(item(ids[i]).name)}</th>${row.map((n, j) => `<td class="${i === j ? 'diag' : n ? 'off' : ''}">${n}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
+        $('test-class-metrics').innerHTML = '<table><thead><tr><th>Nhãn</th><th>Precision</th><th>Recall</th><th>Số mẫu thật</th></tr></thead><tbody>' + ids.map((id, i) => {
+            const p = mat.reduce((s, r) => s + r[i], 0), a = mat[i].reduce((s, v) => s + v, 0), tp = mat[i][i];
+            return `<tr><td>${esc(item(id).name)}</td><td>${p ? fmt(tp / p * 100, 1) + '%' : '—'}</td><td>${a ? fmt(tp / a * 100, 1) + '%' : '—'}</td><td>${a}</td></tr>`;
+        }).join('') + '</tbody></table>';
+    }
+    $('test-add').onclick = () => {
+        if (!$('test-independent').checked)
+            return E.toast('Xác nhận nhãn thật và ảnh độc lập trước.');
+        E.state.tests.push({
+            actual: $('test-actual').value,
+            predicted: $('test-predicted').value,
+            condition: $('test-condition').value,
+            date: new Date().toISOString()
+        });
+        E.save();
+        demo = false;
+        render();
+        $('test-independent').checked = false;
+        E.toast('Đã thêm kết quả kiểm thử.');
+    };
+    $('test-from-scan').onclick = () => {
+        const p = E.scan.getLast();
+        if (!p)
+            return E.toast('Chưa có dự đoán AI thật ở module Nhận diện.');
+        $('test-predicted').value = p.id;
+        E.toast('Đã điền dự đoán. Chọn nhãn thật độc lập.');
+    };
+    $('test-demo').onclick = () => {
+        demo = true;
+        render();
+    };
+    $('test-real').onclick = () => {
+        demo = false;
+        render();
+    };
+    E.aiLab = { render: () => {
+            demo = false;
+            render();
+        } };
+    render();
+})();
+
+</script>
+<script>
+(() => {
+    const E = ECO, { $, data, esc, fmt } = E;
+    let demo = false;
+    const samples = [{
+            date: '2026-11-02',
+            area: 'Căn tin',
+            group: 'food',
+            mass: 9,
+            total: 20,
+            correct: 9,
+            note: 'Minh họa'
+        }, {
+            date: '2026-11-09',
+            area: 'Lớp học',
+            group: 'plastic',
+            mass: 6,
+            total: 20,
+            correct: 12,
+            note: 'Minh họa'
+        }, {
+            date: '2026-11-16',
+            area: 'Lớp học',
+            group: 'paper',
+            mass: 5,
+            total: 20,
+            correct: 14,
+            note: 'Minh họa'
+        }, {
+            date: '2026-11-23',
+            area: 'Sân trường',
+            group: 'metal',
+            mass: 2,
+            total: 20,
+            correct: 16,
+            note: 'Minh họa'
+        }, {
+            date: '2026-11-23',
+            area: 'Căn tin',
+            group: 'other',
+            mass: 2,
+            total: 5,
+            correct: 4,
+            note: 'Minh họa'
+        }];
+    E.options('school-group', Object.entries(data.groups).map(([id, name]) => ({ id, name })), 'food');
+    const today = new Date();
+    $('school-date').value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    function render() {
+        const rows = demo ? samples : E.state.surveys;
+        const mass = rows.reduce((s, r) => s + r.mass, 0), total = rows.reduce((s, r) => s + r.total, 0), correct = rows.reduce((s, r) => s + r.correct, 0);
+        $('school-metrics').innerHTML = E.metric('Khối lượng', fmt(mass) + ' kg') + E.metric('Bỏ đúng', total ? fmt(correct / total * 100, 1) + '%' : '—') + E.metric('Bản ghi', rows.length);
+        $('school-demo').textContent = demo ? 'Về dữ liệu thật' : 'Xem minh họa';
+        $('school-chart').innerHTML = `<h3>${demo ? 'Dữ liệu minh họa' : 'Thành phần khảo sát'} (kg)</h3>` + E.bars(Object.entries(data.groups).map(([id, label]) => ({ label, value: rows.filter(x => x.group === id).reduce((s, r) => s + r.mass, 0) })), Math.max(1, mass));
+        const days = [...new Set(rows.map(r => r.date))].sort();
+        $('school-trend').innerHTML = '<h3>Tỷ lệ đúng theo ngày</h3>' + E.bars(days.map(date => {
+            const rr = rows.filter(r => r.date === date);
+            const n = rr.reduce((s, r) => s + r.total, 0), c = rr.reduce((s, r) => s + r.correct, 0);
+            return {
+                label: date,
+                value: c / n * 100,
+                text: fmt(c / n * 100, 1) + '%'
+            };
+        }), 100);
+        $('school-table').innerHTML = rows.length ? '<table><thead><tr><th>Ngày</th><th>Khu vực</th><th>Vật liệu</th><th>kg</th><th>Đúng / tổng</th><th>Ghi chú</th><th></th></tr></thead><tbody>' + rows.map((r, i) => `<tr><td>${esc(r.date)}</td><td>${esc(r.area)}</td><td>${esc(data.groups[r.group])}</td><td>${fmt(r.mass)}</td><td>${r.correct}/${r.total}</td><td>${esc(r.note)}</td><td>${demo ? 'Minh họa' : `<button class="btn small danger" data-delete="${i}">Xóa</button>`}</td></tr>`).join('') + '</tbody></table>' : 'Chưa có dữ liệu khảo sát.';
+    }
+    $('school-add').onclick = () => {
+        const mass = E.num('school-mass'), total = E.num('school-total', 1), correct = E.num('school-correct'), date = $('school-date').value;
+        if (mass === null || total === null || correct === null || !Number.isInteger(total) || !Number.isInteger(correct) || correct > total || !date)
+            return E.toast('Kiểm tra ngày, khối lượng và số đúng ≤ tổng.');
+        E.state.surveys.push({
+            date,
+            area: $('school-area').value,
+            group: $('school-group').value,
+            mass,
+            total,
+            correct,
+            note: $('school-note').value.trim()
+        });
+        E.save();
+        demo = false;
+        render();
+        E.toast('Đã thêm bản ghi khảo sát.');
+    };
+    $('school-table').onclick = e => {
+        if (e.target.dataset.delete !== undefined && !demo && confirm('Xóa bản ghi khảo sát này?')) {
+            E.state.surveys.splice(Number(e.target.dataset.delete), 1);
+            E.save();
+            render();
+        }
+    };
+    $('school-demo').onclick = () => {
+        demo = !demo;
+        render();
+    };
+    $('school-csv').onclick = () => {
+        const csv = v => {
+            let s = String(v ?? '');
+            if (/^[=+\-@\t\r]/.test(s))
+                s = "'" + s;
+            return '"' + s.replace(/"/g, '""') + '"';
+        };
+        const lines = [['Ngày', 'Khu vực', 'Vật liệu', 'kg', 'Tổng', 'Đúng', 'Ghi chú'], ...E.state.surveys.map(r => [r.date, r.area, data.groups[r.group], r.mass, r.total, r.correct, r.note])];
+        E.download('khao-sat-ecoschool.csv', '\uFEFF' + lines.map(r => r.map(csv).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    };
+    function bins() {
+        const r = E.num('bin-recycle', 0, 100), f = E.num('bin-food', 0, 100), o = E.num('bin-other', 0, 100), cost = E.num('bin-cost', 0, 1e9);
+        if ([r, f, o, cost].some(n => n === null) || ![r, f, o].every(Number.isInteger)) {
+            $('bin-result').textContent = 'Nhập số lượng nguyên và chi phí hợp lệ.';
+            return null;
+        }
+        const total = r + f + o;
+        const note = [r, f, o].some(n => !n) ? 'Kiểm tra luồng rác chưa có thùng riêng hoặc điểm tập kết thay thế.' : 'Đã bố trí ba luồng thu gom; cần kiểm tra thực tế và dán nhãn.';
+        $('bin-result').innerHTML = `<h3>${total} thùng · ${fmt(total * cost, 0)} đ</h3>${E.bars([{ label: 'Tái chế', value: r }, { label: 'Thực phẩm', value: f }, { label: 'Rác khác', value: o }])}<p>${esc(note)}</p><p class="hint">Chi phí theo giá nhập; chưa gồm vận chuyển, vận hành và thu gom chuyên biệt.</p>`;
+        return {
+            area: $('bin-area').value,
+            recycle: r,
+            food: f,
+            other: o,
+            cost,
+            totalCost: total * cost,
+            note
+        };
+    }
+    E.on(['bin-area', 'bin-recycle', 'bin-food', 'bin-other', 'bin-cost'], 'input', bins);
+    $('bin-save').onclick = () => {
+        const x = bins();
+        if (x)
+            E.record('bins', 'Bố trí thùng phân loại', x, ['law', 'guide']);
+    };
+    E.school = { render: () => {
+            demo = false;
+            render();
+        } };
+    render();
+    bins();
+})();
+
+</script>
+<script>
+(() => {
+    const E = ECO, { $, data, esc, fmt } = E;
+    const fields = ['name', 'topic', 'hypothesis', 'claim', 'evidence', 'reason', 'limit'];
+    const labels = {
+        name: 'Tên nhóm',
+        topic: 'Chủ đề',
+        hypothesis: 'Giả thuyết',
+        claim: 'Nhận định',
+        evidence: 'Minh chứng',
+        reason: 'Lập luận',
+        limit: 'Hạn chế và cải tiến'
+    };
+    const values = () => Object.fromEntries(fields.map(k => [k, $('report-' + k).value.trim()]));
+    function load() {
+        fields.forEach(k => $('report-' + k).value = E.state.report[k] || '');
+        $('persist').checked = E.state.persist;
+    }
+    function render() {
+        const r = values(), complete = ['claim', 'evidence', 'reason'].filter(k => r[k]).length;
+        $('cer-result').textContent = `${complete}/3 thành phần CER đã điền. Chỉ kiểm tra sự hiện diện, không đánh giá tính đúng khoa học.`;
+        $('report-preview').innerHTML = fields.map(k => `<h3>${labels[k]}</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r[k] || 'Chưa điền')}</p>`).join('');
+        const surveys = E.state.surveys, tests = E.state.tests;
+        const total = surveys.reduce((s, x) => s + x.total, 0), right = surveys.reduce((s, x) => s + x.correct, 0), mass = surveys.reduce((s, x) => s + x.mass, 0), accurate = tests.filter(x => x.actual === x.predicted).length;
+        const lines = E.state.records.map((x, i) => `<div class="library-item"><h3>${i + 1}. ${esc(x.title)}</h3><small>${esc(new Date(x.date).toLocaleString('vi-VN'))}</small><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px">${esc(JSON.stringify(x.details, null, 2))}</pre>${E.sources(x.sources || [])}</div>`).join('');
+        $('report-records').innerHTML = `<p>Khảo sát do nhóm nhập: ${surveys.length} bản ghi, ${fmt(mass)} kg, tỷ lệ đúng ${total ? fmt(right / total * 100, 1) + '%' : 'chưa có'}.</p><p>AI kiểm thử do nhóm xác nhận: ${tests.length} ảnh, accuracy ${tests.length ? fmt(accurate / tests.length * 100, 1) + '%' : 'chưa có'}. Không gồm dữ liệu minh họa.</p>` + lines;
+        $('report-sources').innerHTML = E.sources(Object.keys(data.sources));
+    }
+    function save() {
+        E.state.report = values();
+        E.save();
+        render();
+    }
+    E.on(fields.map(k => 'report-' + k), 'input', save);
+    $('report-save').onclick = () => {
+        save();
+        E.toast('Đã lưu hồ sơ.');
+    };
+    $('report-print').onclick = () => {
+        save();
+        window.print();
+    };
+    $('report-json').onclick = () => {
+        save();
+        E.download('ecosort-ho-so.json', JSON.stringify({
+            version: 2,
+            exportedAt: new Date().toISOString(),
+            ...E.state,
+            sources: data.sources
+        }, null, 2), 'application/json;charset=utf-8');
+    };
+    $('persist').onchange = () => {
+        E.state.persist = $('persist').checked;
+        save();
+        E.toast(E.state.persist ? 'Đã bật lưu trên trình duyệt.' : 'Đã xóa bản lưu lâu dài; dữ liệu phiên vẫn còn.');
+    };
+    $('data-reset').onclick = () => {
+        if (confirm('Xóa toàn bộ hồ sơ, khảo sát và kiểm thử của phiên?')) {
+            E.reset();
+            load();
+            render();
+            E.aiLab.render();
+            E.school.render();
+            E.toast('Đã xóa dữ liệu.');
+        }
+    };
+    E.report = { render };
+    load();
+    render();
+})();
+
+</script>
+<script>
+/* Offline sorting challenge: drag/drop and keyboard/touch-friendly select then choose. */
+(() => {
+    const E = ECO, { $, esc } = E;
+    const objects = [
+        ['peel','Vỏ chuối','food','Vỏ chuối thuộc nhóm chất thải thực phẩm.','<path d="M13 17Q27 64 65 19Q64 65 36 66Q16 56 13 17Z" fill="#e9c74d" stroke="#997629" stroke-width="2"/><path d="M12 15l6 8m47-5l-4 9" stroke="#745932" stroke-width="4"/>'],
+        ['bottle','Chai nhựa sạch','recycle','Chai sạch được điểm thu gom trong tình huống này tiếp nhận.','<rect x="29" y="8" width="22" height="10" rx="3" fill="#397e9b"/><path d="M29 18v8Q19 30 19 40v29h42V40Q61 30 51 26v-8Z" fill="#9cd0e1" stroke="#397e9b" stroke-width="2"/><rect x="19" y="40" width="42" height="17" fill="#e8f4f7"/>'],
+        ['carton','Bìa carton khô','recycle','Giấy và carton sạch, khô được tiếp nhận để tái chế.','<path d="M12 29L40 13 69 28 40 45Z" fill="#e0b778"/><path d="M12 29v29l28 15V45Z" fill="#b98b50"/><path d="M40 45l29-17v29L40 73Z" fill="#caa16b"/><path d="M28 21l29 16" stroke="#977140" stroke-width="3"/>'],
+        ['dirty','Giấy dính dầu','other','Giấy bẩn không được cơ sở tái chế thông thường tiếp nhận trong tình huống này.','<path d="M17 12h46v55H17Z" fill="#e7ddc9" stroke="#b09b76" stroke-width="2"/><path d="M24 22h30M24 29h20" stroke="#9eaa9b" stroke-width="2"/><ellipse cx="42" cy="46" rx="15" ry="11" fill="#b9974e" opacity=".75"/>'],
+        ['apple','Lõi táo','food','Lõi táo là chất thải thực phẩm.','<path d="M17 15Q40 25 63 15L55 31Q40 39 55 48L63 65Q40 55 17 65L25 48Q40 39 25 31Z" fill="#e8df9b" stroke="#b6a05b" stroke-width="2"/><path d="M17 15Q40 4 63 15M17 65Q40 76 63 65" stroke="#b85a4e" stroke-width="5" fill="none"/><path d="M40 13l3-8" stroke="#76532c" stroke-width="4"/>'],
+        ['can','Lon nhôm sạch','recycle','Lon nhôm sạch được thu hồi ở điểm tái chế trong tình huống.','<rect x="23" y="16" width="34" height="51" rx="7" fill="#9baeb5" stroke="#607b83" stroke-width="2"/><ellipse cx="40" cy="16" rx="17" ry="6" fill="#dce5e8" stroke="#607b83"/><rect x="23" y="32" width="34" height="18" fill="#4b8f7a"/>'],
+        ['battery','Pin cũ','hazard','Pin cần thu gom chuyên biệt. Không tháo, đốt hoặc bỏ chung rác thường.','<rect x="27" y="16" width="26" height="52" rx="5" fill="#6c7c76"/><rect x="34" y="9" width="12" height="7" rx="2" fill="#aab8b4"/><rect x="27" y="25" width="26" height="13" fill="#d8ad61"/><path d="M35 31h10m-5-5v10" stroke="#39453e" stroke-width="2"/>'],
+        ['glass','Chai thủy tinh nguyên','recycle','Chai thủy tinh nguyên, sạch được điểm thu gom giả định tiếp nhận.','<path d="M32 9h16v17q14 8 14 20v23H18V46q0-12 14-20Z" fill="#9fc7a4" stroke="#4e8872" stroke-width="2"/><rect x="18" y="44" width="44" height="16" fill="#e6e8d2"/><path d="M28 34v24" stroke="#d6ead5" stroke-width="3"/>']
+    ];
+    const bins = [['recycle','Tái sử dụng / tái chế','#397e9b'],['food','Chất thải thực phẩm','#438b5a'],['other','Rác sinh hoạt khác','#697f8d'],['hazard','Điểm thu gom nguy hại','#a55c58']];
+    let selected = null, done = new Set(), misses = 0;
+    const svg = path => `<svg viewBox="0 0 80 80" aria-hidden="true">${path}</svg>`;
+    function render() {
+        $('game-items').innerHTML = objects.map(([id,name,bin,reason,p])=>`<button type="button" class="game-item${selected===id?' selected':''}${done.has(id)?' done':''}" data-waste="${id}" draggable="${!done.has(id)}" ${done.has(id)?'disabled':''} aria-pressed="${selected===id}">${svg(p)}<span>${esc(name)}${done.has(id)?' ✓':''}</span></button>`).join('');
+        $('game-bins').innerHTML = bins.map(([id,name,c])=>`<button type="button" class="game-bin" data-bin="${id}"><svg viewBox="0 0 90 100" aria-hidden="true"><rect x="16" y="20" width="58" height="10" rx="3" fill="${c}"/><path d="M22 32H68L63 88H27Z" fill="${c}"/><rect x="36" y="10" width="18" height="10" rx="3" fill="${c}"/><path d="M36 44v32m9-32v32m9-32v32" stroke="white" opacity=".5" stroke-width="3"/></svg>${esc(name)}</button>`).join('');
+        $('game-score').textContent = `${done.size*10} / ${objects.length*10}`;
+        $('game-mistakes').textContent = `${misses} lần chưa đúng`;
+        $('game-progress').style.width = `${done.size/objects.length*100}%`;
+    }
+    function choose(id, restoreFocus=false) { if(!done.has(id)&&objects.some(o=>o[0]===id)){selected=id;render();if(restoreFocus) $('game-items').querySelector(`[data-waste="${id}"]`)?.focus();} }
+    function sort(id,bin) {
+        const o=objects.find(x=>x[0]===id); if(!o||done.has(id)){ $('game-feedback').textContent='Hãy chọn một vật dụng trước.'; return; }
+        if(o[2]===bin){done.add(id);selected=null;$('game-feedback').className='notice';$('game-feedback').textContent='Chính xác! '+o[3]+(done.size===objects.length?' Hoàn thành thử thách!':'');}
+        else{misses++;selected=id;$('game-feedback').className='notice warn';$('game-feedback').textContent='Chưa đúng. '+o[3]+' Hãy thử lại.';}
+        render();
+    }
+    $('game-items').addEventListener('click',e=>{const b=e.target.closest('[data-waste]');if(b)choose(b.dataset.waste,true);});
+    $('game-items').addEventListener('dragstart',e=>{const b=e.target.closest('[data-waste]');if(!b||done.has(b.dataset.waste))return; selected=b.dataset.waste;e.dataTransfer.setData('text/plain',selected);e.dataTransfer.effectAllowed='move';});
+    $('game-bins').addEventListener('click',e=>{const b=e.target.closest('[data-bin]');if(b){sort(selected,b.dataset.bin);$('game-bins').querySelector(`[data-bin="${b.dataset.bin}"]`)?.focus();}});
+    $('game-bins').addEventListener('dragover',e=>{const b=e.target.closest('[data-bin]');if(b){e.preventDefault();b.classList.add('over');e.dataTransfer.dropEffect='move';}});
+    $('game-bins').addEventListener('dragleave',e=>{const b=e.target.closest('[data-bin]');if(b&&!b.contains(e.relatedTarget))b.classList.remove('over');});
+    $('game-bins').addEventListener('drop',e=>{const b=e.target.closest('[data-bin]');if(b){e.preventDefault();sort(e.dataTransfer.getData('text/plain'),b.dataset.bin);}});
+    $('game-reset').onclick=()=>{selected=null;done=new Set();misses=0;render();$('game-feedback').className='notice';$('game-feedback').textContent='Chọn một vật dụng để bắt đầu.';};
+    render();
+})();
+
+</script><script>
+/* Link confirmed waste between the three learning modules. */
+(() => {
+    const E = ECO, { $, item, esc, data } = E;
+    let context = null;
+    E.options('solution-item', data.items, 'unknown');
+    function impact() {
+        const x = item($('decomp-item').value);
+        $('impact-profile').innerHTML = `<h3>${esc(x.name)}</h3><p>${esc(x.risk)}</p><p><strong>Mốc tham khảo:</strong> ${esc(x.time)}</p>${E.sources(x.sources)}`;
+    }
+    function solution() {
+        const x = item($('solution-item').value), c = context?.id === x.id ? context : null;
+        const d = E.decision(x, c?.condition || 'unknown', c?.accept || 'unknown');
+        $('solution-context').className = 'result ' + d.tone;
+        $('solution-context').innerHTML = `<h3>${esc(x.name)}</h3><p>${esc(d.label)}. ${esc(d.note)}</p><p><strong>Hành động:</strong> ${esc(x.action)}</p><p class="hint">${c ? (c.ai ? 'Dữ liệu từ AI đã được người dùng xác nhận.' : 'Dữ liệu từ xác nhận thủ công.') : 'Vật dụng chọn thủ công; chưa xác nhận điều kiện tiếp nhận.'}</p>${E.sources(['law','guide',...x.sources])}`;
+    }
+    function syncButtons() {
+        const ready = $('scan-confirm').checked;
+        $('scan-impact').disabled = !ready;
+        $('scan-solution').disabled = !ready;
+    }
+    function capture() {
+        if (!$('scan-confirm').checked) return false;
+        const id = $('scan-item').value, last = E.scan.getLast();
+        context = {id, condition:$('scan-condition').value, accept:$('scan-accept').value, ai:!!last && last.id === id};
+        $('decomp-item').value = id;
+        $('decomp-item').dispatchEvent(new Event('input'));
+        $('solution-item').value = id;
+        solution();
+        return true;
+    }
+    $('scan-confirm').addEventListener('change', () => { syncButtons(); if ($('scan-confirm').checked) capture(); });
+    // UI can clear confirmation when prediction, sample, or image changes.
+    new MutationObserver(syncButtons).observe($('scan-result'), {childList:true,subtree:true});
+    $('scan-save').addEventListener('click',capture);
+    $('scan-impact').onclick = () => { if(capture()) E.route('decomp'); };
+    $('scan-solution').onclick = () => { if(capture()) E.route('solutions'); };
+    $('decomp-item').addEventListener('input',impact);
+    $('decomp-item').addEventListener('change',impact);
+    $('solution-item').addEventListener('change',solution);
+    $('impact-solution').onclick = () => { $('solution-item').value = $('decomp-item').value; solution(); E.route('solutions'); };
+    impact(); solution(); syncButtons();
+})();
+
+</script><script>
+/* Điều hướng SPA bằng hash; nội dung HTML nằm trong index.html để dễ sửa. */
+(() => {
+    const E = ECO, { $, data, esc } = E;
+    const views = [...document.querySelectorAll('.view')];
+    const routes = new Set(views.map(x => x.id));
+    function render() {
+        const requested = location.hash.slice(1) || 'home';
+        const aliases = {materials:'scan',ailab:'scan',carbon:'decomp',school:'solutions',report:'solutions'};
+        let target = aliases[requested] || requested;
+        if (!routes.has(target))
+            target = 'home';
+        views.forEach(x => x.hidden = x.id !== target);
+        document.querySelectorAll('.sidebar nav a').forEach(a => {
+            const active = a.getAttribute('href') === '#' + target;
+            a.classList.toggle('active', active);
+            if (active)
+                a.setAttribute('aria-current', 'page');
+            else
+                a.removeAttribute('aria-current');
+        });
+        $('sidebar').classList.remove('open');
+        $('menu-toggle').setAttribute('aria-expanded', 'false');
+        if (target !== 'scan')
+            E.scan.stopCamera();
+        if (target === 'solutions') { E.school.render(); E.report.render(); }
+        if (target === 'scan') E.aiLab.render();
+        if (aliases[requested]) {
+            const extra = $('extra-' + requested); if (extra) extra.open = true;
+            $(requested).scrollIntoView({block:'start'});
+        } else window.scrollTo(0, 0);
+    }
+    $('menu-toggle').onclick = () => {
+        const open = $('sidebar').classList.toggle('open');
+        $('menu-toggle').setAttribute('aria-expanded', String(open));
+    };
+    $('source-list').innerHTML = Object.values(data.sources).map(x => `<div class="library-item"><h3>${esc(x.title)}</h3><p>${esc(x.note)}</p><a class="source-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Đọc nguồn gốc ↗</a></div>`).join('');
+    $('material-count').textContent = data.items.length;
+    window.addEventListener('hashchange', render);
+    window.addEventListener('pagehide', () => E.scan.stopCamera());
+    E.save();
+    render();
+})();
+
+</script>
+</body>
+</html>
